@@ -1,0 +1,803 @@
+---
+title: "CRIME"
+output:
+  pdf_document: default
+  html_document: default
+date: "2025-05-06"
+---
+
+```{r setup, message=FALSE, warning=FALSE}
+library(readxl)
+library(ggplot2)
+library(broom)
+library(modelsummary)
+library(ivreg)
+library(fixest)
+library(sandwich)
+library(lmtest)
+library(coefplot)  # or ggcoef_model from sjPlot
+
+
+# ----------------------------------------------------
+# 0. SETUP
+# ----------------------------------------------------
+setwd("/Users/Alessandro/Desktop/Replication_Materials")
+sink("replication_femicide.log")  # start logging
+
+# ----------------------------------------------------
+# 1. INITIAL DATA PREP
+# ----------------------------------------------------
+df <- read_excel("df_nat_merged.xlsx")
+names(df)
+
+
+df$fem_rate_tot <- as.numeric(df$fem_rate_tot)
+df$plow <- as.numeric(df$plow)
+
+
+# ----------------------------------------------------
+# 2. SCATTER PLOTS
+# ----------------------------------------------------
+ggplot(df, aes(x = plow, y = fem_rate_tot, label = country)) +
+  geom_point() +
+  geom_text(vjust = -0.5, size = 3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  ggtitle("Femicide Rate vs Plow Positive Crops") +
+  theme_minimal() +
+  theme(panel.grid.major = element_line())
+
+ggplot(df, aes(x = plow_positive_crops, y = fem_rate_tot, label = country)) +
+  geom_point() +
+  geom_text(vjust = -0.5, size = 3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  ggtitle("Femicide Rate vs Plow Positive Crops") +
+  theme_minimal() +
+  theme(panel.grid.major = element_line())
+
+# ----------------------------------------------------
+# 3. LOAD OTHER DATASETS
+# ----------------------------------------------------
+ethnoatlas <- haven::read_dta("ethnoatlas_dataset.dta")
+ethnoatlas$cutoff1 <- 60
+ethnoatlas$cutoff2 <- 60
+
+sccs <- haven::read_dta("sccs_dataset.dta")
+
+# ----------------------------------------------------
+# 4. TABLE III
+# ----------------------------------------------------
+df <- read_excel("df_nat_merged.xlsx")
+
+df$fem_rate_tot <- as.numeric(df$fem_rate_tot)
+df$fem_rate_tot <- as.numeric(df$fem_rate_tot)
+df$plow <- as.numeric(df$plow)
+
+# Model 1
+model_tableIII_1 <- lm(
+  fem_rate_tot ~ plow + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity,
+  data = df
+)
+
+# Model 2
+model_tableIII_2 <- lm(
+  fem_rate_tot ~ plow + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + factor(continent),
+  data = df
+)
+
+# Export
+modelsummary(list(model_tableIII_1, model_tableIII_2), output = "TableIII.html", stars = TRUE)
+
+summary(df$fem_rate_tot[!is.na(residuals(model_tableIII_1))])
+
+# ----------------------------------------------------
+# 5. TABLE IV
+# ----------------------------------------------------
+model_tableIV_1 <- lm(fem_rate_tot ~ plow + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared, data = df)
+
+model_tableIV_2 <- lm(fem_rate_tot ~ plow + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared + factor(continent), data = df)
+
+modelsummary(list(model_tableIV_1, model_tableIV_2), output = "TableIV.html", stars = TRUE)
+
+summary(df$fem_rate_tot[!is.na(residuals(model_tableIV_1))])
+
+# ----------------------------------------------------
+# 6. TABLE VII
+# ----------------------------------------------------
+model_tableVII_1 <- lm(fem_rate_tot ~ plow + intensity_agriculture + hunting + husbandry + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared, data = df)
+
+model_tableVII_2 <- lm(fem_rate_tot ~ plow + abs_inherit + matrilocal + patrilocal + nuclear_fam + extended_fam + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared, data = df)
+
+model_tableVII_3 <- lm(fem_rate_tot ~ plow + year_obs + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared, data = df)
+
+model_tableVII_4 <- lm(fem_rate_tot ~ plow + years_civil_conflict + years_interstate_conflict + rugged + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared, data = df)
+
+model_tableVII_5 <- lm(fem_rate_tot ~ plow + communist_dummy + european_descent + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared, data = df)
+
+model_tableVII_6 <- lm(fem_rate_tot ~ plow + oil_pc + agr_va_gdp2000 + man_va_gdp2000 + serv_va_gdp2000 + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared, data = df)
+
+model_tableVII_7 <- lm(fem_rate_tot ~ plow + cath00 + prot00 + othchrist00 + muslim00 + hindu00 + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared, data = df)
+
+model_tableVII_8 <- lm(fem_rate_tot ~ plow + intensity_agriculture + hunting + husbandry + abs_inherit + matrilocal + patrilocal + nuclear_fam + extended_fam + year_obs + years_civil_conflict + years_interstate_conflict + rugged + communist_dummy + european_descent + oil_pc + agr_va_gdp2000 + man_va_gdp2000 + serv_va_gdp2000 + cath00 + prot00 + othchrist00 + muslim00 + hindu00 + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared, data = df)
+
+modelsummary(list(model_tableVII_1, model_tableVII_2, model_tableVII_3, model_tableVII_4, model_tableVII_5, model_tableVII_6, model_tableVII_7, model_tableVII_8), output = "TableVII.html", stars = TRUE)
+
+summary(df$fem_rate_tot[!is.na(residuals(model_tableVII_1))])
+
+# ----------------------------------------------------
+# 7. TABLE VIII PANEL B
+# ----------------------------------------------------
+model_tableVIIIb_1 <- lm(fem_rate_tot ~ plow_negative_crops + plow_positive_crops + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared, data = df)
+
+model_tableVIIIb_2 <- lm(fem_rate_tot ~ plow_negative_crops + plow_positive_crops + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared + factor(continent), data = df)
+
+modelsummary(list(model_tableVIIIb_1, model_tableVIIIb_2), output = "TableVIIIb.html", stars = TRUE)
+
+summary(df$fem_rate_tot[!is.na(residuals(model_tableVIIIb_1))])
+car::linearHypothesis(model_tableVIIIb_1, c("plow_negative_crops = 0", "plow_positive_crops = 0"))
+car::linearHypothesis(model_tableVIIIb_1, "plow_negative_crops = plow_positive_crops")
+
+# ----------------------------------------------------
+# 8. TABLE VIII PANEL C (IV)
+# ----------------------------------------------------
+iv_model_main <- ivreg(fem_rate_tot ~ plow + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared | plow_negative_crops + plow_positive_crops + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared, data = df)
+
+iv_model_continent <- ivreg(fem_rate_tot ~ plow + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared + factor(continent) | plow_negative_crops + plow_positive_crops + agricultural_suitability + tropical_climate + large_animals + political_hierarchies + economic_complexity + ln_income + ln_income_squared + factor(continent), data = df)
+# List of models
+models_iv <- list(
+  "IV Model (Main)" = iv_model_main,
+  "IV Model (With Continent FE)" = iv_model_continent
+)
+
+modelsummary(models_iv, stars = TRUE)
+
+
+modelsummary(list(iv_model_main, iv_model_continent), output = "TableVIIIc.html", stars = TRUE)
+
+summary(iv_model_main, diagnostics = TRUE)
+library(AER)
+summary(iv_model_main, diagnostics = TRUE)  # includes Sargan test
+summary(iv_model_main, diagnostics = TRUE)
+
+# ----------------------------------------------------
+# 9. COEFFICIENT PLOT
+# ----------------------------------------------------
+# ----------------------------------------------------
+# I. DEFINE MODEL LISTS
+# ----------------------------------------------------
+ols_models <- list(
+  "Table III - Model 1" = model_tableIII_1,
+  "Table III - Model 2" = model_tableIII_2,
+  "Table IV - Model 1" = model_tableIV_1,
+  "Table IV - Model 2" = model_tableIV_2,
+  "Table VII - Model 1" = model_tableVII_1,
+  "Table VII - Model 2" = model_tableVII_2,
+  "Table VII - Model 3" = model_tableVII_3,
+  "Table VII - Model 4" = model_tableVII_4,
+  "Table VII - Model 5" = model_tableVII_5,
+  "Table VII - Model 6" = model_tableVII_6,
+  "Table VII - Model 7" = model_tableVII_7,
+  "Table VII - Model 8" = model_tableVII_8
+)
+
+iv_models <- list(
+  "IV - Main" = iv_model_main,
+  "IV - Continent FE" = iv_model_continent
+)
+
+# ----------------------------------------------------
+# II. EXTRACT COEFFICIENTS FUNCTION (90% CI)
+# ----------------------------------------------------
+library(broom)
+library(dplyr)
+
+extract_coefs <- function(models, type_label) {
+  lapply(names(models), function(name) {
+    tidy(models[[name]], conf.int = TRUE, conf.level = 0.90) %>%
+      filter(term == "plow") %>%
+      mutate(model = name, type = type_label)
+  }) %>% bind_rows()
+}
+
+df_ols <- extract_coefs(ols_models, "OLS")
+df_iv <- extract_coefs(iv_models, "IV")
+
+coef_data <- bind_rows(df_ols, df_iv)
+
+# ----------------------------------------------------
+# III. PLOT COEFFICIENTS
+# ----------------------------------------------------
+library(ggplot2)
+
+ggplot(coef_data, aes(x = estimate, y = reorder(model, estimate))) +
+  geom_point(size = 3, color = "#2C3E50") +
+  geom_errorbarh(aes(xmin = conf.low, xmax = conf.high), height = 0.2, color = "#2980B9") +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey50") +
+  facet_wrap(~ type, scales = "free_y") +
+  labs(
+    title = "Effect of Plow on Femicide Rates: OLS vs IV",
+    x = "Coefficient Estimate (90% CI)",
+    y = "Model"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    strip.text = element_text(face = "bold", size = 14),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank(),
+    axis.text.y = element_text(size = 11)
+  )
+
+# ----------------------------------------------------
+# IV. OPTIONAL: SAVE PLOT
+# ----------------------------------------------------
+ggsave("coef_plot_plow_ols_iv_90ci.png", width = 10, height = 6, dpi = 300)
+
+
+
+# ----------------------------------------------------
+# 10. CONTROLS GLOBAL
+# ----------------------------------------------------
+controls <- c("agricultural_suitability", "tropical_climate", "large_animals", "political_hierarchies", "economic_complexity", "ln_income", "ln_income_squared",
+              "intensity_agriculture", "hunting", "husbandry", "abs_inherit", "matrilocal", "patrilocal", "nuclear_fam", "extended_fam",
+              "year_obs", "years_civil_conflict", "years_interstate_conflict", "rugged", "communist_dummy", "european_descent", "oil_pc", "agr_va_gdp2000", "man_va_gdp2000", "serv_va_gdp2000",
+              "cath00", "prot00", "othchrist00", "muslim00", "hindu00", "avg_temp2", "avg_precip2", "slope_soil", "slope_temp", "slope_precip", "soil_temp", "soil_precip", "temp_precip")
+
+instruments <- c("plow_negative_crops", "plow_positive_crops")
+
+# ----------------------------------------------------
+# 11. IV WITH FULL CONTROLS
+# ----------------------------------------------------
+iv_model_controls <- ivreg(as.formula(paste("fem_rate_tot ~ plow +", paste(controls, collapse="+"), "|", paste(instruments, collapse="+"), "+", paste(controls, collapse="+"))), data = df)
+
+modelsummary(list(iv_model_controls), output = "IV_controls_selection.html", stars = TRUE)
+
+sink()  # END LOG
+
+
+# ----------------------------------------------------
+# DFBETA ANALYSIS FOR IV REGRESSION
+# ----------------------------------------------------
+# ----------------------------------------------------
+# ROBUST MANUAL DFBETA ANALYSIS (IV MODEL)
+# ----------------------------------------------------
+
+# Load libraries
+library(ivreg)
+library(ggplot2)
+
+# Extract full model estimates
+beta_full <- coef(iv_model_controls)
+se_full <- sqrt(diag(vcov(iv_model_controls)))
+
+# Prepare storage
+n_obs <- nrow(df)
+dfbeta_matrix <- matrix(NA, nrow = n_obs, ncol = length(beta_full))
+colnames(dfbeta_matrix) <- names(beta_full)
+
+# Loop: Leave-one-out IV model estimation
+for (i in 1:n_obs) {
+  
+  # Exclude observation i
+  df_loo <- df[-i, ]
+  
+  # Safely fit IV regression
+  model_loo <- tryCatch({
+    ivreg(
+      as.formula(paste(
+        "fem_rate_tot ~ plow +", paste(controls, collapse = "+"), "|",
+        paste(instruments, collapse = "+"), "+", paste(controls, collapse = "+")
+      )),
+      data = df_loo
+    )
+  }, error = function(e) NULL)
+  
+  # Skip problematic cases
+  if (is.null(model_loo)) next
+  
+  # Align coefficients
+  beta_loo <- coef(model_loo)
+  beta_loo_full <- rep(NA, length(beta_full))
+  names(beta_loo_full) <- names(beta_full)
+  common_coefs <- intersect(names(beta_loo), names(beta_full))
+  beta_loo_full[common_coefs] <- beta_loo[common_coefs]
+  
+  # Compute DFBETA if no missing
+  if (!any(is.na(beta_loo_full))) {
+    dfbeta_matrix[i, ] <- (beta_full - beta_loo_full) / se_full
+  }
+}
+
+# DFBETA dataframe
+df_dfbeta <- data.frame(country = df$country, dfbeta_matrix)
+
+# -------------------------------------------
+# PLOT DFBETA for "plow" coefficient
+# -------------------------------------------
+
+ggplot(df_dfbeta, aes(x = reorder(country, `plow`), y = `plow`, fill = abs(`plow`))) +
+  geom_bar(stat = "identity") +
+  coord_flip() +
+  scale_fill_gradient(low = "#c6dbef", high = "#08306b") + # Light to dark blue
+  geom_hline(yintercept = c(-2/sqrt(n_obs), 2/sqrt(n_obs)), 
+             linetype = "dashed", color = "red") +
+  labs(
+    title = "DFBETA for Plow Coefficient (IV Model with Controls)",
+    x = "Country",
+    y = "DFBETA (Plow)",
+    fill = "|DFBETA|"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "bottom")
+
+# -------------------------------------------
+# Identify influential countries
+# -------------------------------------------
+threshold <- 2 / sqrt(n_obs)
+influential_countries <- df_dfbeta$country[abs(df_dfbeta$plow) > threshold]
+cat("Influential countries (DFBETA > threshold):", influential_countries, "\n")
+
+# -------------------------------------------
+# Export DFBETA results (optional)
+# -------------------------------------------
+write.csv(df_dfbeta, "dfbeta_iv_model_controls.csv", row.names = FALSE)
+
+
+
+
+library(ggplot2)
+
+# Compute DFBETA directly from OLS model
+dfbeta_ols <- dfbeta(model_tableIV_1)
+
+# Extract original data used in regression
+df_used <- model.frame(model_tableIV_1)
+
+# Match countries to used data
+df_used$country <- df$country[as.numeric(rownames(df_used))]
+
+# Convert to dataframe
+df_dfbeta_ols <- data.frame(country = df_used$country, dfbeta_ols)
+
+# Define threshold
+threshold <- 2 / sqrt(nrow(df_used))
+
+# Plot DFBETA for "plow"
+ggplot(df_dfbeta_ols, aes(x = reorder(country, plow), y = plow, fill = abs(plow))) +
+  geom_bar(stat = "identity") +
+  coord_flip() +
+  scale_fill_gradient(low = "#c6dbef", high = "#08306b") +
+  geom_hline(yintercept = c(-threshold, threshold), linetype = "dashed", color = "red") +
+  labs(
+    title = "DFBETA for Plow Coefficient (OLS Model)",
+    x = "Country",
+    y = "DFBETA (Plow)",
+    fill = "|DFBETA|"
+  ) +
+  theme_minimal(base_size = 13)
+
+# Influential countries
+influential_countries <- df_dfbeta_ols$country[abs(df_dfbeta_ols$plow) > threshold]
+cat("Influential countries (OLS DFBETA):", influential_countries, "\n")
+
+
+
+
+# DFBETA USING THE OLS 
+library(ggplot2)
+
+# Compute DFBETA directly from OLS model
+dfbeta_ols <- dfbeta(model_tableIV_1)
+
+# Extract original data used in regression
+df_used <- model.frame(model_tableIV_1)
+
+# Match countries to used data
+df_used$country <- df$country[as.numeric(rownames(df_used))]
+
+# Convert to dataframe
+df_dfbeta_ols <- data.frame(country = df_used$country, dfbeta_ols)
+
+# Define threshold
+threshold <- 2 / sqrt(nrow(df_used))
+
+# Plot DFBETA for "plow"
+ggplot(df_dfbeta_ols, aes(x = reorder(country, plow), y = plow, fill = abs(plow))) +
+  geom_bar(stat = "identity") +
+  coord_flip() +
+  scale_fill_gradient(low = "#c6dbef", high = "#08306b") +
+  geom_hline(yintercept = c(-threshold, threshold), linetype = "dashed", color = "red") +
+  labs(
+    title = "DFBETA for Plow Coefficient (OLS Model)",
+    x = "Country",
+    y = "DFBETA (Plow)",
+    fill = "|DFBETA|"
+  ) +
+  theme_minimal(base_size = 13)
+
+# Influential countries
+influential_countries <- df_dfbeta_ols$country[abs(df_dfbeta_ols$plow) > threshold]
+cat("Influential countries (OLS DFBETA):", influential_countries, "\n")
+
+
+library(ggplot2)
+
+# Extract model frame (used data)
+df_used <- model.frame(model_tableIV_1)
+df_used$country <- df$country[as.numeric(rownames(df_used))]
+
+# Compute influence (DFBETA)
+dfbeta_ols <- dfbeta(model_tableIV_1)
+
+# Original model estimate and standard error for "plow"
+coef_plow <- coef(model_tableIV_1)["plow"]
+se_plow   <- sqrt(diag(vcov(model_tableIV_1)))["plow"]
+
+# Compute country-specific "leave-one-out" estimates for plow
+df_used$coef_plow_loo <- coef_plow - (dfbeta_ols[,"plow"] * se_plow)
+
+# Plot estimated coefficient per country
+ggplot(df_used, aes(x = reorder(country, coef_plow_loo), y = coef_plow_loo, color = coef_plow_loo)) +
+  geom_point(size = 3) +
+  coord_flip() +
+  geom_hline(yintercept = coef_plow, color = "red", linetype = "dashed") +
+  scale_color_gradient(low = "#c6dbef", high = "#08306b") +
+  labs(
+    title = 'Country-specific "Plow" coefficient (Leave-One-Out OLS)',
+    x = "Country",
+    y = "Estimated Coefficient (Plow)",
+    color = "Coefficient"
+  ) +
+  theme_minimal(base_size = 13)
+
+
+# LEAVE ONE OUT REGRESSION
+library(ggplot2)
+
+# Extract model frame (used data)
+df_used <- model.frame(model_tableIV_1)
+df_used$country <- df$country[as.numeric(rownames(df_used))]
+
+# Compute influence (DFBETA)
+dfbeta_ols <- dfbeta(model_tableIV_1)
+
+# Original model estimate and standard error for "plow"
+coef_plow <- coef(model_tableIV_1)["plow"]
+se_plow   <- sqrt(diag(vcov(model_tableIV_1)))["plow"]
+
+# Compute country-specific "leave-one-out" estimates for plow
+df_used$coef_plow_loo <- coef_plow - (dfbeta_ols[,"plow"] * se_plow)
+
+# Plot estimated coefficient per country
+ggplot(df_used, aes(x = reorder(country, coef_plow_loo), y = coef_plow_loo, color = coef_plow_loo)) +
+  geom_point(size = 3) +
+  coord_flip() +
+  geom_hline(yintercept = coef_plow, color = "red", linetype = "dashed") +
+  scale_color_gradient(low = "#c6dbef", high = "#08306b") +
+  labs(
+    title = 'Country-specific "Plow" coefficient (Leave-One-Out OLS)',
+    x = "Country",
+    y = "Estimated Coefficient (Plow)",
+    color = "Coefficient"
+  ) +
+  theme_minimal(base_size = 13)
+
+
+
+# ----------------------------------------------------
+# CAUSAL FOREST ANALYSIS
+# ----------------------------------------------------
+
+# ----------------------------------------------------
+# 1. LOAD PACKAGES
+# ----------------------------------------------------
+library(readxl)
+library(grf)
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+
+# ----------------------------------------------------
+# 2. LOAD DATA
+# ----------------------------------------------------
+df <- read_excel("df_nat_merged.xlsx")
+
+# Define controls
+controls <- c("agricultural_suitability", "tropical_climate", "large_animals", "political_hierarchies",
+              "economic_complexity", "ln_income", "ln_income_squared", "intensity_agriculture", "hunting", "husbandry",
+              "abs_inherit", "matrilocal", "patrilocal", "nuclear_fam", "extended_fam",
+              "years_civil_conflict", "years_interstate_conflict", "rugged", "communist_dummy", "european_descent",
+              "oil_pc", "agr_va_gdp2000", "man_va_gdp2000", "serv_va_gdp2000", "cath00", "prot00", "othchrist00",
+              "muslim00", "hindu00", "avg_temp2", "avg_precip2", "slope_soil", "slope_temp", "slope_precip",
+              "soil_temp", "soil_precip", "temp_precip")
+
+# ----------------------------------------------------
+# 3. PREPARE DATA: Keep necessary columns
+# ----------------------------------------------------
+df_cf <- df[, c("country", "fem_rate_tot", "plow", controls)]
+df_cf$fem_rate_tot <- as.numeric(df_cf$fem_rate_tot)
+
+
+# Identify non-numeric controls
+non_numeric_controls <- controls[sapply(df_cf[, controls], function(x) !is.numeric(x))]
+cat("Non-numeric controls:", non_numeric_controls, "\n")
+
+# Convert factors/characters to dummies
+if (length(non_numeric_controls) > 0) {
+  df_cf <- cbind(
+    df_cf[, setdiff(names(df_cf), non_numeric_controls)],
+    model.matrix(~ . -1, data = df_cf[, non_numeric_controls])
+  )
+}
+
+# Drop rows with missing values
+df_cf <- df_cf[complete.cases(df_cf), ]
+
+# ----------------------------------------------------
+# 4. DEFINE X, Y, W
+# ----------------------------------------------------
+
+X <- as.matrix(df_cf[, setdiff(names(df_cf), c("country", "fem_rate_tot", "plow"))])
+
+# Force numeric
+X <- apply(X, 2, as.numeric)
+X <- as.matrix(X)
+
+Y <- df_cf$fem_rate_tot
+W <- df_cf$plow
+
+# Check again
+stopifnot(is.numeric(Y))
+stopifnot(is.numeric(W))
+stopifnot(all(sapply(as.data.frame(X), is.numeric)))
+
+# ----------------------------------------------------
+# 5. FIT CAUSAL FOREST
+# ----------------------------------------------------
+cf <- causal_forest(X, Y, W, num.trees = 2000, seed = 200, honesty = TRUE)
+
+# ----------------------------------------------------
+# 6. PREDICT CATEs (out-of-bag)
+# ----------------------------------------------------
+tau_hat_oob <- predict(cf)
+
+# ----------------------------------------------------
+# 7. PLOT CATE DISTRIBUTION
+# ----------------------------------------------------
+hist(tau_hat_oob$predictions,
+     main = "Distribution of Estimated CATEs",
+     xlab = "Estimated Treatment Effect (CATE)",
+     ylab = "Number of Countries",
+     col = "skyblue", border = "white")
+
+# ----------------------------------------------------
+# 8. COMPUTE ATE and CATT
+# ----------------------------------------------------
+ate <- average_treatment_effect(cf)  # returns [estimate, se]
+
+# ----------------------------------------------------
+# 9. PRINT RESULTS
+# ----------------------------------------------------
+cat("Average Treatment Effect (ATE):", 
+    round(ate[1], 5), 
+    " (SE =", round(ate[2], 5), 
+    ", 95% CI = [", round(ate[1] - 1.96 * ate[2], 5), 
+    ",", round(ate[1] + 1.96 * ate[2], 5), "])\n")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# ----------------------------------------------------
+# 7. VARIABLE IMPORTANCE + TOP-K
+# ----------------------------------------------------
+k <- 5
+varimp <- variable_importance(cf)
+ranked.vars <- order(varimp, decreasing = TRUE)
+top_k_names <- colnames(X)[ranked.vars[1:k]]
+print(top_k_names)
+
+
+# ----------------------------------------------------
+# 8. BEST LINEAR PROJECTION ON TOP-K
+# ----------------------------------------------------
+X_topk <- X[, ranked.vars[1:k]]
+blp <- best_linear_projection(cf, X_topk)
+print(blp)
+
+# ----------------------------------------------------
+# 9. FORMAT BLP OUTPUT
+# ----------------------------------------------------
+blp_df <- as.data.frame(matrix(blp, ncol = 4))
+colnames(blp_df) <- colnames(blp)
+blp_df$variable <- rownames(blp)
+library(forcats)
+
+blp_df <- blp_df %>%
+  rename(
+    coef = 'Estimate',
+    se   = 'Std. Error',
+    t    = 't value',
+    p    = 'Pr(>|t|)'
+  ) %>%
+  filter(variable != "(Intercept)") %>%
+  mutate(variable = fct_reorder(variable, abs(coef)))
+
+# ----------------------------------------------------
+# 10. PLOT BLP
+# ----------------------------------------------------
+ggplot(blp_df, aes(x = variable, y = coef)) +
+  geom_point(size = 3, color = "#B22222") +
+  geom_errorbar(aes(ymin = coef - 1.96 * se, ymax = coef + 1.96 * se),
+                width = 0.15, color = "#003366", linewidth = 1) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray40", linewidth = 0.6) +
+  coord_flip() +
+  labs(
+    title = "Best Linear Projection of Conditional Treatment Effects (Top 10 Variables)",
+    x = NULL,
+    y = "Coefficient Estimate (95% CI)"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16, hjust = 0.5),
+    axis.text.y = element_text(size = 13),
+    axis.text.x = element_text(size = 12),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank(),
+    panel.border = element_blank()
+  )
+
+
+# CATAE
+library(ggplot2)
+library(purrr)
+library(patchwork)  # to combine plots in grid
+
+# Combine CATE predictions with controls
+cate_df <- data.frame(tau_hat = tau_hat_oob$predictions)
+plot_df <- cbind(df_cf[, controls], cate_df)
+
+# Ensure numeric
+plot_df <- plot_df %>% mutate(across(all_of(controls), as.numeric))
+
+# Function to generate plot (your style)
+plot_fun <- function(varname) {
+  ggplot(plot_df, aes_string(x = varname, y = "tau_hat")) +
+    geom_point() +
+    geom_smooth(method = "loess") +
+    labs(
+      title = paste("CATE vs", varname),
+      x = varname,
+      y = "Estimated CATE"
+    ) +
+    theme_minimal()
+}
+
+#  Generate list of plots
+plots_list <- map(controls, plot_fun)
+
+#  Plot 9 at a time in 3x3 grids
+n_plots <- length(plots_list)
+plots_per_page <- 15
+
+for (i in seq(1, n_plots, by = plots_per_page)) {
+  grid_plot <- wrap_plots(plots_list[i:min(i + plots_per_page - 1, n_plots)], ncol = 3)
+  print(grid_plot)
+  
+  # Optional: save grid
+  ggsave(filename = paste0("CATE_plots_page_", ceiling(i / plots_per_page), ".png"),
+         plot = grid_plot, width = 12, height = 9, dpi = 300)
+}
+
+varimp <- variable_importance(cf)
+
+# Check if names are missing
+if (is.null(names(varimp)) || all(names(varimp) == "")) {
+  names(varimp) <- colnames(X)  # assign names from X
+}
+
+# Now build dataframe
+varimp_df <- data.frame(variable = names(varimp), importance = varimp)
+
+# Plot
+ggplot(varimp_df, aes(x = reorder(variable, importance), y = importance)) +
+  geom_col(fill = "skyblue") +
+  coord_flip() +
+  labs(title = "Causal Forest Variable Importance") +
+  theme_minimal()
+
+
+
+# -----------------------------------------------
+# 12. CONTROLS SELECTION ANALYSIS 
+# -----------------------------------------------
+
+# RESET environment
+rm(list = ls())       # Clear all objects
+graphics.off()        # Close all plots
+cat("\014")           # Clear console (Windows/Mac)
+
+# SET SEED for reproducibility
+set.seed(123)
+
+# LOAD LIBRARIES
+library(readxl)
+library(glmnet)
+library(lmtest)
+library(modelsummary)
+
+# LOAD DATA
+df <- read_excel("df_nat_merged.xlsx")
+
+# DEFINE CONTROLS
+controls <- c(
+  "agricultural_suitability", "tropical_climate", "large_animals", "political_hierarchies", "economic_complexity",
+  "ln_income", "ln_income_squared", "intensity_agriculture", "hunting", "husbandry", "abs_inherit", "matrilocal",
+  "patrilocal", "nuclear_fam", "extended_fam", "year_obs", "years_civil_conflict", "years_interstate_conflict",
+  "rugged", "communist_dummy", "european_descent", "oil_pc", "agr_va_gdp2000", "man_va_gdp2000", "serv_va_gdp2000",
+  "cath00", "prot00", "othchrist00", "muslim00", "hindu00", "avg_temp2", "avg_precip2", "slope_soil",
+  "slope_temp", "slope_precip", "soil_temp", "soil_precip", "temp_precip"
+)
+
+# KEEP COMPLETE CASES
+df <- df[complete.cases(df[, c("fem_rate_int_part", "plow", controls)]), ]
+
+# DEFINE MATRICES
+Y_cs <- as.numeric(df$fem_rate_int_part)
+D_cs <- as.numeric(df$plow)
+X_cs <- as.matrix(df[, controls])
+
+# CHECK NO MISSING
+stopifnot(complete.cases(Y_cs, D_cs, X_cs))
+
+# -----------------------------------------------
+# 12.3 DOUBLE LASSO (Belloni et al., 2014)
+# -----------------------------------------------
+
+# First LASSO: outcome ~ controls
+lasso_Y <- cv.glmnet(X_cs, Y_cs, alpha = 1, nfolds = 5)
+selected_Y <- which(coef(lasso_Y, s = "lambda.min")[-1] != 0)
+selected_vars_Y <- colnames(X_cs)[selected_Y]
+
+# Second LASSO: treatment ~ controls
+lasso_D <- cv.glmnet(X_cs, D_cs, alpha = 1, nfolds = 5)
+selected_D <- which(coef(lasso_D, s = "lambda.min")[-1] != 0)
+selected_vars_D <- colnames(X_cs)[selected_D]
+
+# Combine selected variables
+selected_union <- union(selected_vars_Y, selected_vars_D)
+cat("Selected controls by double LASSO:", selected_union, "\n")
+
+# FINAL OLS with selected controls
+if (length(selected_union) > 0) {
+  formula_dl <- as.formula(
+    paste("fem_rate_tot ~ plow +", paste(selected_union, collapse = "+"))
+  )
+} else {
+  formula_dl <- fem_rate_tot ~ plow  # no controls selected
+}
+
+model_dl <- lm(formula_dl, data = df)
+
+# OUTPUT
+modelsummary(list("DoubleLasso" = model_dl), output = "Controls_DoubleLasso.html", stars = TRUE)
+modelsummary(list("DoubleLasso" = model_dl), stars = TRUE)
+```

@@ -1,0 +1,6 @@
+Controls,Stage1_F(Z->Plough),Stage2_F(P->Norms),Beta(Norms->Fem),Bootstrap_SE,|t|
+T0: No controls,143.11,0.02,-97.637,359.035,0.27
+T1: AGN baseline,74.46,5.2,4.479,3.608,1.24
+T1+T2: + ln_income,71.51,7.94,3.709,2.166,1.71
+T1+T2+T3: + political,32.32,0.34,-10.264,103.547,0.1
+T1+T2+T3+T4: + continent,23.81,0.53,-2.709,26.431,0.1

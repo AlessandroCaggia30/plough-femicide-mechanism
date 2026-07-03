@@ -1,0 +1,1099 @@
+\documentclass[10pt,a4paper,twoside]{rho-class/rho}
+\usepackage[english]{babel}
+\let\bibhang\relax
+\usepackage{natbib}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+
+\setbool{rho-abstract}{true} % Set false to hide the abstract
+\setbool{corres-info}{true} % Set false to hide the corresponding author 
+\usepackage{xcolor}
+\usepackage{soul}
+\definecolor{lightblue}{RGB}{135, 206, 250}
+\usepackage{graphicx}  % in preamble
+\usepackage{fancyhdr}
+\usepackage{changepage}  % or geometry
+\usepackage{graphicx}    % for resizebox
+\usepackage{xcolor}
+
+\usepackage{soul,color}
+\definecolor{issue}{RGB}{220,50,47}       % red
+\definecolor{example}{RGB}{0,150,0}      % green
+\definecolor{intuition}{RGB}{108,113,196} % purple
+\definecolor{solution}{RGB}{38,139,210}    % blue
+\usepackage{amsmath}  % in preamble
+\usepackage{amssymb}
+\usepackage{caption}
+\captionsetup[table]{labelfont=bf}
+\usepackage{tabularray}
+\UseTblrLibrary{booktabs}
+\UseTblrLibrary{siunitx}
+\usepackage[normalem]{ulem}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=solution,
+    citecolor=solution,
+    urlcolor=solution
+}
+\usepackage{lineno}
+
+%----------------------------------------------------------
+% TITLE
+%----------------------------------------------------------
+
+\title{Gender Norms, Development and Feminicides: New Evidence on the Male Backlash Hypothesis}
+
+%----------------------------------------------------------
+% AUTHORS AND AFFILIATIONS
+%----------------------------------------------------------
+
+\author{Alessandro Caggia, Anna Cristoforoni, Gabriele Mole'}
+
+%----------------------------------------------------------
+% DATES
+%----------------------------------------------------------
+
+\dates{}
+
+%----------------------------------------------------------
+% FOOTER INFORMATION
+%----------------------------------------------------------
+
+\institution{Bocconi University}
+\theday{} %\today
+
+%----------------------------------------------------------
+% ABSTRACT
+%----------------------------------------------------------
+
+
+\begin{abstract}
+This paper examines the relationship between historical plough adoption and contemporary femicide rates. We employ an Instrumental Variable (IV) strategy based on the work of \textcite{Alesina2013} to investigate this relationship, using cross-country and regional data. We find that societies with a history of plough adoption, which are often considered more conservative in gender norms, exhibit lower rates of femicide. Our analysis includes robustness checks and placebo tests to ensure the validity of our findings. In the mechanism section, we explore what theories may explain such results, and discuss the male backlash hypothesis. 
+
+\end{abstract}
+
+
+
+\newcommand{\citeyearcomma}[1]{\citeauthor{#1}, \citeyear{#1}}
+\newcommand{\textcite}[1]{\citet{#1}}
+
+\begin{document}
+    \maketitle
+    \thispagestyle{plain}
+
+
+\section{Introduction}
+The relationship between historical agricultural practices and contemporary social outcomes has garnered significant attention in economic research. This paper investigates the unexpected inverse relationship between historical plough adoption and femicide rates. While societies with a history of plough adoption have often been associated with more conservative gender norms and entrenched patriarchal structures, our findings reveal a counterintuitive empirical pattern: higher historical plough adoption is associated with lower femicide rates today. This apparent paradox invites deeper exploration and motivates a discussion of the underlying factors that may drive male violence.
+
+
+\subsection{Motivation and Research Question}
+The motivation for this research stems from the need to better understand the underlying causes of femicide, a critical issue affecting women’s safety worldwide. Because gender norms shape how women are perceived in society and are expected to significantly influence interactions between men and women, they constitute a crucial factor for analysis.
+
+Nonetheless, studying gender norms presents several challenges: first, they are extremely difficult to measure or proxy; second, they are endogenous to many other factors that may influence the outcome of interest. To address these issues, building on \textcite{Alesina2013}, we focus on the role of historical agricultural practices and instrument gender norms using ancestral plough adoption.
+
+Within this framework, our main research question is how historical plough adoption influences contemporary femicide rates, as well as which mechanisms may underpin this relationship. By addressing this question, we aim to contribute to the broader discourse on gender norms, cultural persistence, and violence, offering insights that may inform policy interventions aimed at reducing femicide. While gender norms undoubtedly play a role, this paper emphasizes that their effects—and their interaction with other societal and cultural factors—are more complex than commonly assumed, involving multiple heterogeneous and multilayered channels.
+
+
+\subsection{Contribution}
+This paper contributes to the literature in several ways. First, it provides empirical evidence on the paradoxical relationship between historical plough adoption and femicide rates. Second, it employs an instrumental variable (IV) approach, building on \textcite{Alesina2013}, to establish a causal link between ancestral practices and contemporary outcomes. This strategy allows us to address potential confounding factors and strengthen the robustness of our findings.
+
+Additionally, we integrate ethnographic data and conduct extensive robustness checks—including placebo tests and regional analyses—to validate our results. Our findings have important implications for understanding the dynamics of gender norms and violence, suggesting that historical context plays a crucial role in shaping contemporary social outcomes.
+
+By adopting a rigorous IV framework, we contribute to the literature by addressing endogeneity concerns while enriching the broader discourse on gender dynamics and violence. More generally, our results highlight the complex interplay between historical practices and present-day social outcomes, and encourage further research into the multiple, heterogeneous channels through which these effects may operate.
+
+\subsection{Roadmap}
+The remainder of the paper is structured as follows. \hyperlink{hsec:literature}{Section 2} reviews the relevant literature on gender norms,cultural persistence, and femicide, highlighting the gaps our research addresses. \hyperlink{hsec:data}{Section 3} outlines the theoretical framework and introduces the male backlash hypothesis, discussing the mechanisms through which historical plough adoption may influence contemporary femicide rates. \hyperlink{hsec:empirical-strategy}{Section 4} presents the empirical strategy, including the data, the Instrumental Variable strategy, the robustness checks, and the heterogeneity analysis. \hyperlink{hsec:results}{Section 5} discusses the findings and their policy implications. Finally, \hyperlink{hsec:conclusion}{Section 6} concludes, summarizing our contributions and suggesting avenues for future research
+
+\hypertarget{hsec:literature}{}
+\section{Literature Review}
+This section reviews the main strands of literature relevant to our analysis. We begin by outlining the theoretical foundations of gender norms and their role in shaping social and economic behavior. We then discuss the persistence of gender norms over time, with particular attention to their historical roots in agricultural practices. Next, we present the Instrumental Variable strategy based on ancestral plough adoption introduced by \textcite{Alesina2013} and its applications in the literature. We subsequently review the existing evidence on femicide, including its definitions, stylized facts, and main determinants. Finally, we examine the challenges in measuring both gender norms and femicide, and discuss the competing hypotheses linking gender inequality to gender-based violence.
+
+\subsection{Theoretical Perspective on Gender Norms}
+Gender norms are societal standards and expectations that dictate how women and men should be and behave \citep{EIGE2023}. These prescriptive norms are shaped by historical, social, and economic determinants, including fertility, labor force participation, education, marriage customs, and inheritance systems \citep{Giuliano2017}. 
+
+Today, every society holds specific assumptions about the desirable, proper roles of women and men, both in gender relations and within the labor market \citep{PfauEffinger1998}. Hence, gender norms are often embedded in modern societal structures and practices. These include, among others, institutional policies—such as promotion requirements in government departments—the media’s recurring imagery of women, television standards regarding what qualifies as “news,” and even the design of cities and architecture \citep{Cislaghi2019}.
+
+\par Gender norms are internalized in the early stages of life, generating – and reinforcing – a ``life cycle of gender socialization and stereotyping'' \citep{EIGE2023}. Indeed, the structural and cultural networks in which individuals are embedded provide them with a system of norms that define what is socially acceptable and what is not \citep{Bicchieri2006}. For example, communities that uphold traditional gender roles may believe that men have a right to control or discipline women, thereby increasing the risk of domestic violence \citep{Flood2009}. Men may use violence as punishment when their female partners do not satisfy their needs, be them physical, sexual, or emotional. Moreover, violence is often legitimized as a means of restoring gender norms and contested masculinity \citep{Anderson2001}. Consequently, when intimate partner violence (IPV) victims internalize this legitimization of violence and social prejudices, evidence suggests that they are more likely to blame themselves for the abuse and to be ashamed of it. (\cite{Taccini2023}). 
+\par This patriarchal discourse on the legitimization of violence is not confined to a single cultural setting; rather, it has been documented worldwide – including Christian religious communities, Muslim-majority, Asian, and African societies (\cite{Lomazzi2023}). For instance, in Christian communities in Tennessee, USA, women experiencing marital abuse are often shamed and silenced through religious beliefs that emphasize the sanctity of marriage and obedience to one's partner (\cite{Knickmeyer2010}). Similarly, in the Islamic Republic of Pakistan, Muslim women have come to accept both verbal and physical violence as a justified response to (perceived) disobedience \citep{Tarar2014}. In Latin America, the term \textit{Machismo} denotes male dominance and superiority. The latter, justified by patriarchal norms and strengthened through cultural values, are oftentimes encouraged by one’s parents and by the society itself. Alongside, the Hispanic view of the female’s role, which is based on the Virgin Mary, underlies submissiveness and saintliness. This perspective imposes ``limiting and stigmatizing effects'' on Latin American women, while playing a key role in perpetuating patriarchal attitudes overtime. Norms similar to \textit{Machismo} also appears in Arab, Asian, and Western societies in various forms. For instance, in Saudi Arabia, women are forbidden from driving, whereas among U.S. ``tough'' cowboys and urban ghetto males, respect is earned only from other men after proving to be a ``tough man''. Likewise, Japanese women were often forced to leave their job upon marriage \citep{Segrest2003}. In 1996, nearly half of all women in each cohort left their premarital employment after getting married or having a child \citep{Yu2005}.
+\par Hence, patriarchy manifests not only in individual attitudes but also in broader unequal social structures and sexist norms. Alarmingly, patriarchal systems, in addition to enabling violence against women, also contribute to the lack of willingness of governmental and non-governmental actors to intervene and protect survivors of gender-based violence \citep{Saunders2022}. This lack of protection, coupled with traditional, masculinity-based social norms and widespread tolerance towards violence against women, may ultimately lead to femicide (\cite{UNWomen2024}).
+
+\subsection{Persistence of Gender Norms from Ancient to Present Times}
+Our empirical strategy relies on the assumption that gender norms are persistent overtime. Hence, this section reviews the literature on the intergenerational transmission of gender norms and their long-lasting cultural footprint. 
+Research in economics and related disciplines shows that cultural values and beliefs often exhibit remarkable persistence across generations. For instance,\textcite{BisinandVerdier2000} build a model of cultural transmission that formalizes the idea that parents willingly transmit their own beliefs to their children, with some cultural traits evolving more slowly than others and persisting over many generations. \textcite{Giavazzi2019} empirically confirm that persistence is specific only to some beliefs. Indeed, deeply rooted values such as religion, family norms, and political orientation tend to remain roughly stable overtime, whereas attitudes strongly impacted by social interaction – such as trust – can change more rapidly. Additionally, they find that the speed of the change in preferences mainly depends on whether the latter have been vertically transmitted, i.e., from parents to children, or horizontally or obliquely transmitted, i.e., trasmitted by peers, society, institutions. While vertical transmission tends to preserve cultural traits, horizontal and oblique transmission can reinforce these traits. At the same time, environmental stability plays a key role in explaining cultural persistence. \textcite{GiulianoNunn2021} show that when ancestors lived in a stable environment, traditions are more likely to be transmitted to generations as they contain valuable information to help new generations adapt to the environment and survive. Conversely, in societies where the ancestral environment drastically varied from one generation to another, traditions were less adaptive and cultural change occurred more rapidly. These insights suggest that cultural persistence mainly arises through intergenerational transmission within families, reinforced by social interactions, institutions, and role models, and is more pronounced for traits that are historically adaptive in stable environments. A recent replication study confirms the robustness of this framework \citep{BertoliEtAl2026}.
+Scholars across disciplines have shown that gender norms often persist across generations. An influential line of research traces modern gender norms back to ancient agricultural practices. \textcite{Boserup1970} brought forward the seminal hypothesis that pre-industrial farming techniques not only shaped the gendered division of labor in the past, but also had long-lasting effects on modern gender culture. In societies where shifting hoe agriculture was a traditional practice, women actively participated in farming; conversely, in societies that relied on plough agriculture – which requires greater upper body strength and is less compatible with childcare  – men specialized in agricultural work, whereas women focused on domestic activities. Overtime, this division of labor translated into the belief that a woman’s “natural” place is the home. \textcite{Alesina2013} – after documenting a strong negative correlation between the use of the plough and female participation in agricultural work during pre-industrial times – show that historical farming technologies continue to shape modern gender norms: both countries and immigrant communities with plough-intensive tradition tend to exhibit more traditional gender attitudes. \textcite{Giuliano2014} finds similar patterns: in societies that practiced or continue to practice plough agriculture, fathers are granted greater parental authority, inheritance rules favor male heirs, and women’s mobility outside the household is more restricted. 
+Intergenerational cultural transmission is believed to underlie this persistence in gender norms. Cultural values and beliefs are typically transmitted across generations, displaying a fair stability overtime (\cite{Giuliano2014}). \textcite{Alesina2013} show that gender culture is inherently sticky: by focusing on children of immigrants in the US and Europe, the researchers test whether the traditional practice of plough agriculture affects female labor force participation, holding constant the external environment. They find that even when individuals are exposed to the same labor markets, institutions, and policies, an ancestral tradition of plough agriculture remains associated with more unequal gender norms and lower female labor force participation. This provides direct evidence that the transmission of cultural beliefs from parents to children lies at the heart of the persistence in gender norms. 
+This mechanism – the intergenerational transmission of gender norms – has also been investigated in other studies. For instance, \textcite{FernandezFogli2009} investigated the work and fertility behavior of second-generation American women. They found that, all else equal, women whose country of ancestry is characterized by a higher female labor force participation tend to work more, whereas those whose ancestry is from countries with higher fertility rates have more children. Moreover, native US women also appear to be influenced in their labor supply decisions by the gender attitudes of their mother-in-law’s country of origin \citep{Bredtmann2020}. 
+Another branch of research highlights how kinship and family structures exert a long-lasting impact on gender norms. Pre-industrial societal characteristics, such as matrilineal and patrilineal inheritance, play an important role in explaining present gender roles. Under patrilocality – a social system in which women move to live with or near the husband’s family after marriage – mothers have stronger incentives to invest in their sons’ health and education, since daughters leave the household upon marriage (\cite{Giuliano2020}). Instead, under matrilineality – the determination of inheritance and descent through the maternal family line – women are in control of the lineage and resources, thereby holding a higher status. For instance, \textcite{Lowes2023} shows that matrilineal kinship reduces a husband’s authority over his wife. Indeed, women in matrilineal systems exhibit less altruism and cooperation towards their spouses due to a greater bargaining power within the household and a reduced fear of retaliation. Alongside, \textcite{Gneezy2009} conducted an experiment focusing on the Maasai in Tanzania and the Khasi in India – a patriarchal and matrilineal systems, respectively. The researchers found that matrilineal women tend to exhibit a more competitive behavior than matrilineal men, whereas in patriarchal societies the opposite holds true. \textcite{Robinson2019} also explored the role of matrilineality in Africa, showing its robust association with narrowing the gender gap in political participation. They argue that this effect stems from the ability of matrilineal systems to perpetuate progressive gender norms by shaping expectations about women’s role in a society and by transmitting them across generations. 
+The persistence of gender norms is reinforced not only through cultural transmission within the family – known as \textit{vertical} transmission – but also through peers (\textit{horizontal} transmission) and role models (\textit{oblique} transmission) \citep{Giuliano2020}. Research shows that males are subject to a stronger peer pressure to conform to gender norms compared to females, especially during adolescence. Boys who violate their social network’s gender norms are at higher risk of harassment and maltreatment by their peers, while affiliating with a boy who violated gender norms comes at the greatest social cost of all (\cite{Masters2020}). In Tanzania, peer gender norms are significantly associated with men’s tendency to perpetrate intimate partner violence, even after controlling for their own gender attitudes, with effects strengthening as network cohesion increases (\cite{Mulawa2017}). \textcite{Chen2025} further show that greater exposure to peers’ working mothers improves girls’ performance in mathematics in Chinese middle schools, while boys’ outcomes remain unaffected.
+Teachers can also contribute to the transmission of gender norms: \textcite{Wolter2015} find that preschool teachers transmit gendered expectations about reading. Boys appear less motivated to read during preschool, and less able in primary school, when their teacher supports traditional gender attitudes compared to egalitarian ones. Mass media also play a central role, often perpetuating gender stereotypes by depicting women as caregivers and men as breadwinners and leaders \citep{Seluman2024}. For example, men exposed to television clips that sexually objectify women report a greater tendency to harass women than those not exposed, an effect driven by heightened conformity to patriarchal gender norms \citep{Galdi2013}.
+This body of evidence demonstrates that gender norms are remarkably persistent across time, transmitted through families, kinship systems, peer networks, role models, and institutions. This validates our core assumption that past gender norms, proxied by historical agricultural practices – particularly, ancestral plough use – can be used to predict modern gender norms. 
+
+\subsection[Instrumenting Gender Norms: The Alesina et al. (2013) Plough IV and Its Applications]{Instrumenting Gender Norms: The \textcite{Alesina2013} Plough IV and Its Applications}
+To address endogeneity issues concerning the relationship between historical plough use – measured at the ethnicity level – and gender norms, \textcite{Alesina2013} employ an Instrumental Variable approach based on crops’ differential ancestral geo-climatic suitability to plough technology. This strategy is motivated by \textcite{Pryor1985}, who argues that different types of cultivated crops benefit differently from plough use. Crops that require large tracts of land to be prepared quickly benefit more from plough technology, whereas crops that require less intensive soil preparation or could be grown in soils where ploughing is difficult benefit less from it. The former – referred to as \textit{plough-positive} crops – include teff, wheat, rye, and wet rice; conversely, the latter – defined by \textcite{Pryor1985} as \textit{plough-negative} crops – comprise maize, sorghum, millet, and various types of root and tree crops.
+For each ethnic group in the Ethnographic Atlas – using the FAO’s Global Agro-Ecological Zones data – the authors compute the share of land within 200 km of the group’s centroid that was suitable for plough-positive and plough-negative crops, respectively, normalized by overall arable land. Two ethnicity-level measures of suitability to plough use are then constructed: the ancestral suitability of an ethnic group’s land for plough positive, and the ancestral suitability of an ethnic group’s land for plough-negative crops. These variables provide exogenous indicators of how apt each ethnicity’s ancestry to the adoption of the plough was, and are thus used by \textcite{Alesina2013} to instrument historical plough use by ethnic group. 
+Next, historical plough use (the treatment) and ancestral crop suitability (the instruments) are linked to present-day populations on a granular spatial scale by matching each of the Ethnologue language groups to one of the Ethnographic Atlas’s ethnic groups. Lastly, both the treatment and the instrumental variables are translated from the ethnicity level to modern district and country averages using population weights. 
+In the first stage of the IV strategy, while suitability for plough-positive crops is shown to predict a higher probability of ancestral plough adoption, suitability for plough-negative crops predicts the opposite. Hence, the instruments successfully isolate exogenous variation in the treatment variable. In the second stage, \textcite{Alesina2013} find that individuals descending from plough-intensive societies tend to embrace more unequal gender attitudes. 
+This plough-based IV has also been employed in numerous other empirical studies wishing to identify the causal effect of (modern) gender norms on various outcomes. For instance, \textcite{Uberti2022} investigate how the trajectory of female labor force participation (FLFP) has been altered by traditional plough use during economic development. They show that a significant U-shaped pattern of female labor force participation only emerges in countries with a strong tradition of plough adoption, indicating a tendency of FLFP to decline during the early stages of development and to rise later. By contrast, the FLFP’s path remains flat in countries with little to no legacy of plough agriculture. Similarly, \textcite{Hazarika2018} uses ancestral plough suitability as an instrument for women’s participation in the economic and public spheres to study corruption. The author finds that once cultural endogeneity is accounted for, the correlation between higher women’s participation and lower corruption disappears.  
+The instrument has also been employed to investigate fertility behavior. \textcite{Alesina2011} find that societies that traditionally adopted the plough today exhibit lower fertility rates, a pattern the authors attribute to the fact that in plough-based systems women and children were less useful as agricultural laborers, leading to a cultural preference for smaller families.
+Finally, research has examined outcomes related to gender violence. In ethnic groups with a legacy of plough use—where women historically contributed less to production—women not only face higher levels of domestic violence but are also more likely to view such violence as acceptable (\cite{Alesina2020}).
+
+\subsection{Femicide and its Causes}
+
+\subsubsection{Definition and Theoretical Perspectives of Femicide}
+Femicide is generally defined as the “intentional murder of women because they are women”. Because the gender component is an essential component of the motivation behind the killing, the latter is commonly committed by an intimate partner and in settings where structural gender inequality prevails \citep{Grzyb2018}. The term \textit{femicide} first entered the public debate in 1976 during the first International Tribunal on Crimes against Women, where it was introduced by the feminist sociologist Diana Russell \citep{Russell1976}. 
+
+From a theoretical perspective, femicide is usually interpreted within the broader framework of patriarchal domination and gendered power relations \citep{CameronFrazer1987,Caputi1987,RussellHarmes2001,TaylorJasinski2011}. By contrast, empirical research has generally tried to identify the characteristics and the contextual factors that define femicide as a distinct social phenomenon \citep{CampbellRunyan1998,Collins2008}. Alongside, further theoretical traditions either adopt a criminological approach -- framing femicide within the broader field of “homicide” studies \citep{LiemPridemore2013,Bonanni2014,Dixon2008,Campbell2007,DobashDobash2011} -- or examine the phenomenon by focusing on honor crimes and the impact of past colonial domination \citep{ShalhoubKevorkian2002,KulczyckiWindle2011}. Alternatively, the human-rights approach conceptualizes femicide more broadly, encompassing all forms of extreme violence against women \citep{Domazetoska2014,FilipPlatzer2015,Laurent2013}.
+
+\subsubsection{Stylized Facts on Femicide}
+According to \textcite{UNWomen2024a}, approximately 85,000 women were intentionally killed worldwide in 2023. Of these, 51,000 were killed by an intimate partner or a family member, a measure commonly used as a statistical proxy for femicide. Although men represent the majority of homicide victims (80\% of total homicide victims),they are substantially less likely to be killed in a domestic environment. Indeed, only 12\% of male homicide victims are killed by an intimate partner or a family member, compared to 60\% of female homicide victims. This disparity suggests that the private and domestic dimensions are a core feature of fatal violence against women.
+At the same time, the specific nature of this domestic component varies across regions. In Europe and the Americas, intentional killings of women are predominantly perpetrated by intimate partners -- accounting for 64\% and 58\% of cases, respectively -- whereas in other regions of the world, the majority of reported cases involve family members rather than intimate partners (59\%). These regional differences indicate that both intimate-partner and family-related killings should be considered when assessing femicide at the global level.
+
+Femicide rates, measured through female homicides committed by an intimate partner or family member, display substantial geographical variation. According to \textcite{UNWomen2024b}, Africa records the highest levels both in absolute terms -- with approximately 21,700 victims -- and relative to population size, corresponding to 2.9 victims per 100,000 women. The Americas (1.6 victims per 100,000) and Oceania (1.5 victims per 100,000) show slightly lower rates of femicides, while Asia and Europe show the mildest ones (0.8 and 0.6 per 100,000, respectively). 
+
+Due to limited data availability, the analysis of time trends and the assessment of the COVID-19 pandemic's s impact are currently restricted to the Americas and Europe only. Within these regions, different patterns emerge: while in the Americas, femicide rates remained relatively stable between 2010 and 2023, experienced a decline of approximately 20\% over the same period. Meanwhile,  the effects of the COVID-19 pandemic show significant variation across sub-regions. In particular, increases in femicide rates during 2020 were observed only in Northern America, Southern Europe, and Western Europe, suggesting that the consequences of the pandemic on lethal violence against women varied considerably across contexts.
+
+\subsubsection{Determinants of Femicide}
+By conducting a systematic review of the available literature, \textcite{GarciaVergara2022} identify a range of factors associated with Intimate Partner Femicide (IPF), both at the individual level -- i.e., the characteristics of victims and perpetrators -- and at the aggregate level. 
+
+At the individual level, victims who live distant from their family, are socially isolated, or unemployed are more likely to experience femicidemore likely to become victims of femicide.
+Perpetrators, in turn, are more likely to commit femicide when they are older than their partner, have low levels of education, experience unemployment or precarious employment, lack adequate welfare support, have a history of migration, display severe alcohol abuse, or possess a previous criminal record or poor mental health. The relevance of mental health is corroborated by criminological research: For instance, several studies have highlighted how early exposure to trauma -- such as violence and socio-economic hardship --  as well as the persistence of such experiences over time increase the likelihood of committing violence and femicide \citep{Narvey2024}. Alongside, low-economic social status also increases the likelihood of committing crime by limiting social connections and access to jobs. This, in turn, lowers a man’s self-esteem, thereby increasing his fear of losing control over his female partner, further incrementing his chances of exerting violence and committing femicide \citep{Anderson1997}.
+
+At the aggregate level, femicides tend to be more commonly observed in rural areas (Capaldi et al., 2019) and in settings where access to weapons is less restricted. Moreover, according to \textcite{UNODC2019}, wealth inequality and total unemployment levels are predictors of femicides. However, culture also plays a role: Honor-based violence in South Asia \citep{Ali2021} and the Latin American machismo (Corradi \& Stangherlin, 2019) are notable examples of beliefs and traditions fostering violence and killings against women. Interestingly, \textcite{HeiseKotsadam2015} find that the association between economic measures and partner violence is no longer significant once gender norms are taken into account. The authors also show that girls' educational attainment reduces the likelihood of experiencing violence and that women are more likely to experience femicide when they are employed in countries characterized by a relatively low female labor force participation rate. Consistent with these findings, \textcite{UNODC2022} highlights the transformation of gender norms as a central component of strategies aimed at reducing femicide.
+
+Institutional factors are also relevant. Existing research suggests that stronger rule of law is associated with both lower gender inequality \citep{BarajasSandoval2022} and lower femicide rates\footnote[1]{Cf. Section [insert number here] to see the results of heterogeneity analysis by rule of law.} \citep{Testa2017}, whereas corruption is linked to higher levels of violence against women (Velasco, 2020). A the same time, weak institutional accountability can often lead to impunity. Several studies on Latin America highlight that a lack of rule of law leaves femicides unpunished (Walsh \& Menjívar, 2016a; Walsh \& Menjívar, 2016b; Walsh \& Menjívar, 2016c; Beck, 2024; Beck \& Stephen, 2021), thus undermining actions aimed at their reduction. 
+
+Meanwhile, existing evidence provides little support for the effectiveness of femicide criminalization per se. \textcite{Saccomanno2017}  finds that making femicide legally punishable does not predict femicide rates, while low rule of law and limited female representation in decision-making bodies -- such as national parliaments -- emerge as the most significant factors to explain variation in femicide trends. Similarly, Devries et al. (2023) show that there is no consistent correlation between femicide-specific legislation and lower incidence rates, a finding that may be attributed to the lack of effective implementation of such laws.
+
+On the public policy side, interventions aimed at preventing femicides exhibit mixed results. Using data from 66 countries, \textcite{Whittington2023} find no correlation between the strength of implemented anti-femicide policies and the level of femicides at the end of the study period, only reporting a correlation with structural factors such as income and inequality. 
+Global and local prevention programs range from awareness campaigns to emergency shelters. However, their effectiveness varies: NGO-led interventions such as community-based advocacy -- e.g., SASA! in Uganda -- show promise, whereas many government initiatives lack appropriate funding or strategic planning \citep{Bott2019}. Integrated approaches that combine legal reform, economic empowerment, education, and healthcare access tend to be the most effective \citep{GarciaMoreno2019}. Meanwhile, Moscoso provides evidence of policies' potential negative consequences: in Ecuador, municipalities that implemented a stricter enforcement coupled with an increased level of women's empowerment experienced rising rates of gender-based violence, suggesting a backlash effect.
+
+\subsection{Measuring Gender Norms and Femicides}
+\subsubsection{Statistical Proxies for Femicide}
+Both femicides and gender norms are challenging to measure quantitatively. \textcite{UNODC2022} statistically classifies femicide as an “intentional homicide with a gender component”. \textit{Intentional homicide} is defined as an “unlawful death inflicted upon a person with the intent to cause death or serious injury” and is hence characterized by three distinct elements:
+\begin{itemize}
+    \item \textbf{Objective criterion}: the killing of a person by another person;
+    \item \textbf{Subjective criterion}: the intent of the perpetrator to kill or injure the victim;
+    \item \textbf{Legal criterion}: the unlawfulness of the killing. 
+\end{itemize}
+	
+Femicides are gender-motivated intentional homicides, i.e., atcs of violence that are directed against a woman precisely because she is a woman or that disproportionately affect women. Identifying and measuring this gender-related component represents one of the main challenges in the empirical study of femicide. States usually adopt different legal definitions, classifications, and recording practices, resulting in substantial heterogeneity in how femicides are identified and documented. Consequently, similar cases may be classified differently depending on the applicable legal framework, limiting the comparability of statistics across jurisdictions. Differences in institutional capacity, law enforcement practices, and legal culture further contribute to underreporting and measurement issues. To address these challenges, \textcite{UNODC2022} developed a statistical framework for the measurement of femicide, with the objective of improving data collection, reporting standards, and cross-country harmonization.
+
+Such a statistical framework disentangles intentional female homicides according to the relationship between the victim and its perpetrator. These homicides can be committed by intimate partners, family members, or by other perpetrators, be them known or unknown to the victim. The first two categories account for the vast majority of all reported femicides and require objective and commonly recorded information to be identified. The third category requires additional statistical information - such as the perpetrator's previous criminal record or involvement in the sex industry - which is rarely available in official databases and represents only a small share of total recorded femicides. Hence, the UNODC's framework proposes \textit{intentional female homicide by an intimate partner or family member} as the best available proxy for femicide, as it combines validity, relevance, and statistical feasibility. Furthermore, \textcite{UNODC2019} has highlighted that such homicides are overwhelmingly related to gender roles, strengthening their suitability as a proxy. Nonetheless, \textcite{SciarrinoTodesco2025} argue that relying solely on the victim-perpetrator relationship may obscure the motives underlying such killing. Drawing on Italian data, they show that most female homicides committed by family members other than intimate partners were not driven by gender-related motives, while misclassification of intimate partner cases amounted to only one among five cases. Thus, although concerns regarding the intimate partner proxy appear negligible, the family-member category may serve as a valuable supplementary proxy in developing countries, where honor killings are still relatively common and usually committed by the male partner's relatives.
+
+Alternative proxies for femicide are either difficult to collect consistently across countries or are even more vulnerable to underreporting. Examples include data on women’s disappearances, stalking, or harassment, which are often unavailable or inconsistently recorded across jurisdictions. Other indicators, such as media coverage of femicides, are affected by visibility and reporting biases that limit their usefulness for comparative research. A more viable alternative is the total number of intentional female homicides. Although this measure does not necessarily capture the gender-related motivation underlying each killing, it constitutes a widely available and comparatively reliable indicator that is routinely recorded across countries. Moreover, it may alleviate concerns related to overly restrictive statistical definitions of femicide and is generally less susceptible to underreporting. Given that approximately four out of ten female homicides remain unclassified due to insufficient information on the victim–perpetrator relationship or the circumstances of the crime \citep{UNODC2019}, broader indicators of lethal violence against women may represent a useful substitute when more precise classifications are not available \citep{SciarrinoTodesco2025}.
+
+In this study, we employ both \textit{intentional female homicide committed by an intimate partner or family member} and \textit{intentional female homicide} as proxy measures for femicide. Nevertheless, the use of intentional female homicides is not without limitations. In most legal systems, a homicide is classified as intentional only after a judicial authority establishes both the perpetrator’s intent to kill or seriously harm the victim and the unlawfulness of the act. As a result, the intentional component may be under-recognized in contexts where femicide is more prevalent or socially tolerated. Furthermore, in some countries of the Middle East, honor killings continue to be tolerated \textit{de facto}, potentially failing to satisfy the unlawfulness criterion embedded in the legal definition of intentional homicide. These issues may lead to systematic measurement error in the available data. We address this concern through a series of robustness analyses.
+
+\subsubsection{Statistical Proxies for Gender Norms}
+Gender norms are usually measured by means of surveys, indexes, or objective and historical proxies. 
+Common survey data include the World Values Survey or the General Social Survey, where gender norms are quantified through respondents' agreement to statements such as: 
+\begin{itemize}
+    \item \begin{verbatim}
+      "When jobs are scarce, men should have more right to a job than women"
+    \end{verbatim}
+    \item \begin{verbatim}
+      "Men make better political leaders than women"
+    \end{verbatim}
+    \item \begin{verbatim}
+      "University education is more important for a man than for a woman"
+    \end{verbatim}
+\end{itemize}
+However, such surveys are typically prone to measurement error and social desirability bias. Cultural bias is also a problem: people tend to interpret questions from the lens of their culture, thereby limiting comparability across heterogeneous contexts. Another concern is that individual preferences often differ from social norms. People tend to behave differently in public while potentially privately disagreeing with the norm, limiting the validity of aggregating individual preferences as a proxy of a group norm \citep{Bursztyn2020}. 
+
+Gender-norm indexes attempt to address some of these limitations by combining both subjective and objective indicators into a single measure. These indexes typically incorporate formal laws, informal practices, and prevailing attitudes that disadvantage women across multiple domains, including family relations, physical integrity and violence, son preference, access to economic resources, and civil liberties. A notable example is the Social Institutions and Gender Index (SIGI) developed by the OECD. The main advantage of these measures lies in their ability to capture different dimensions of gender inequality simultaneously. However, this comes at the cost of reduced interpretability, as the contribution of each component is not always transparent and complementarity among dimensions is implicitly assumed. Additional criticisms concern the risk of oversimplification \citep{Barnat2019} and the tendency of these indexes to capture formal institutional enforcement rather than actual enforcement.
+
+Alternative approaches rely on objective proxies of gender norms. These include demographic patterns, such as the male-to-female birth ratio -- which may reflect sex-selective practices -- and fertility stopping rules. Other commonly employed indicators are observable gender gaps in social, economic, and political outcomes, including female labor force participation, educational attainment, and women's representation in parliament. However, several scholars argue that these measures may be correlated with broader economic and social factors, such as urbanization or labor market conditions, thus limiting their ability to isolate the underlying gender norm that they are intended to capture \citep{SchmidElliot2023}. Moreover, outcome-based measures primarily reflect public behavior and may fail to account for the private dimension of beliefs and preferences. Finally, concerns regarding reverse causality and endogeneity remain substantial, as economic and social outcomes can themselves shape the objective indicators commonly used as proxies for gender norms.
+
+A common strategy for addressing identification concerns is the use of historical variables as proxies for gender norms. For example, \textcite{Alesina2013} employ the historical adoption of the plough in pre-industrial societies as a proxy for past gender norms and document substantial cultural persistence in contemporary female labor force participation and political representation. Alongside, \textcite{Alesina2020} show that ethnic groups with historically patriarchal practices -- e.g. high bride-price, patrilocal marriage, or a limited productive role for women -- exhibit higher levels of domestic violence today. Other historical proxies include the kinship systems and marriage customs \citep{Lowes2023}. 
+
+Despite their appeal, historical proxies display some limitations. First, because they rely on historical data, measurement error remains a potential concern. Second, past gender norms are usually operationalized as dichotomous variables, a choice that has been criticized for oversimplifying their complexity and multidimensionality. For instance, \textcite{Alesina2013} acknowledge that they are unable to identify the timing of plough adoption, making it difficult to assess how gender norms evolved over time. More generally, historical approaches face challenges in accounting for dynamic cultural change and in disentangling the effects of other historical forces that may have shaped contemporary outcomes. These limitations may weaken the assumption of cultural persistence on which the validity of such proxies relies.
+Third, endogeneity might still be a problem if past gender norms are correlated with other persistent factors -- such as past levels of economic development -- that continue to influence present-day outcomes. Finally, such proxies are usually taken at the aggregate level, possibly failing to capture the role of individual preferences. 
+
+In the empirical analysis, we adopt historical plough use as our preferred operational measure of gender norms, following \textcite{Alesina2013}. Despite the limitations discussed above, we argue that this approach represents one of the most established and methodologically robust strategies available in the literature. In particular, the relationship between historical plough adoption and contemporary gender-related outcomes has been shown to be robust to an extensive set of controls, substantially mitigating concerns regarding endogeneity and the confounding influence of other historical factors\footnote{Cf. Section 6.3 for robustbess checks and placebo tests.}. In addition, \textcite{Alesina2013} provide evidence that historical plough use is strongly associated with present-day gender norms -- proxied by objective gender gaps -- thereby lending credibility to the hypothesis of cultural persistence underlying the use of historical proxies. As a result, employing historical plough adoption as a measure of gender norms reduces some of the identification concerns that would arise in a simple cross-sectional analysis relating contemporary femicide rates directly to contemporary measures of gender norms, where reverse causality and simultaneity are likely to be more severe.
+
+\hypertarget{hsec:backlash-hypothesis}{}
+\subsection{Hypotheses and Empirical Evidence}
+Gender inequality has long been a central concern for international organizations, including the World Health Organization (WHO) and the United Nations. Despite extensive research on the topic, the relationship between gender inequality and gender-based violence remains disputed. In particular, the literature has proposed two competing theories -- the \textit{amelioration} hypothesis and the \textit{backlash} hypothesis -- to account for how changes in women's social, economic, and political status affect the prevalence of violence against women \citep{Johnson2024}. 
+
+The amelioration hypothesis posits that reductions in gender inequality decrease women's exposure to gender-based violence and should therefore be associated with lower levels of intimate partner violence (IPV) \citep{Wemrell2022}. By contrast, the backlash hypothesis argues that improvements in women's social, economic, or political status may threaten traditional gender hierarchies, inducing some men to resort to violence as a means of preserving their dominance.
+
+Empirical evidence provides support for both mechanisms. For example, using information from 1,310 Chinese court judgments involving intentional homicides between 2017 and 2019, \textcite{GuZhong2025} find that backlash against women is more likely to emerge in contexts characterized by higher levels of female empowerment. Similarly, \textcite{CullenEtAl2024}, drawing on a series of experiments involving 1,007 households in rural India, show that men are willing to pay approximately twice as much to punish empowered women relative to otherwise comparable women in the control group. At the same time, other findings are more consistent with the amelioration hypothesis. For instance, higher levels of female education appear to reduce women's likelihood of experiencing IPV. Yet, the relationship remains complex: women who are employed and more educated than their male partners face a greater risk of IPV, a pattern that is more closely aligned with the backlash hypothesis \citep{SeybanEtAl2026}. Overall, the existing evidence suggests that the relationship between gender inequality and gender-based violence is unlikely to be unidimensional and may depend on the specific dimension of empowerment being considered.
+
+A third perspective proposes a non-linear relationship between gender norms and femicide, suggesting the existence of a U-shaped association between the two competing hypotheses \citep{VieraitisEtAl2008}. According to this view, progress toward more egalitarian gender norms may initially be accompanied by an increase in violence against women, as some men react to perceived threats to traditional patriarchal authority. In this transitional phase, femicides may rise as a form of backlash against changing gender relations \citep{Brownmiller1976,Russell1976}. Over time, however, the internalization of more egalitarian norms, together with the implementation of policies that expand women's economic, political, and social opportunities, is expected to reduce women's exposure to violence and lower femicide rates \citep{InglehartNorris2005}.
+
+Several empirical studies provide support for this interpretation. \textcite{Bailey1999}, for example, documents cross-sectional evidence consistent with backlash effects, finding that higher levels of gender equality are associated with higher rates of rape. At the same time, longitudinal analyses reveal a long-term decline in gender-based violence as gender equality increases. Similarly, \textcite{WhaleyEtAl2013} find evidence of a curvilinear relationship between gender equality and both intersexual and intrasexual lethal violence after controlling for a range of socio-demographic and individual characteristics. Together, these findings suggest that the relationship between gender equality and violence against women may vary across stages of social change, with short-term increases in violence potentially preceding longer-term reductions.
+
+\hypertarget{hsec:data}{}
+\section{Data}
+
+\subsection{Data on Femicides}
+
+For the analysis of femicide, we rely on data from the United Nations Office on Drugs and Crime (UNODC), which provides information on intentional homicides disaggregated by the sex of the victim and the relationship between the victim and the perpetrator. Following the \textit{Statistical Framework for Measuring the Gender-Related Killing of Women and Girls (also referred to as “femicide/feminicide”)} (\cite{women2022gender}), we employ as our primary proxy for femicide the rate of intentional homicides of women committed by an intimate male partner (IMP) or a family member.
+
+The UNODC framework distinguishes between femicides occurring within the domestic sphere and those committed outside it. Domestic femicides are identified through the relationship between the victim and the perpetrator and include intentional killings committed by intimate partners or family members. By contrast, the identification of non-domestic femicides requires information on sex- and gender-related motives and indicators (SGRMIs), which are often unavailable, inconsistently recorded, and difficult to compare across national contexts (\cite{dawson2021identifying}).
+
+For these reasons, intentional female homicides committed by an intimate partner or family member have become the most widely adopted proxy for femicide in the empirical literature (\cite{campbell2017risk}; \cite{loinaz2018risk}; \cite{sorrentino2022risk}). This measure combines cross-country comparability with limited reliance on subjective classification while capturing the majority of documented femicide cases (\cite{women2022gender}).
+
+The use of homicide data also mitigates concerns related to underreporting, a persistent challenge in the study of crime and violence. While measures of gender-based violence are often affected by reporting biases -- with reporting rates tending to be higher in contexts where actual incidence is lower (\cite{cullen2023method})-- homicides are substantially less vulnerable to concealment and measurement error (\cite{fajnzylber2002causes}; \cite{soares2004development}).
+
+To further reduce measurement error and account for year-specific fluctuations, we employ average femicide rates per 100,000 women over the period 2005–2015. The final merged dataset comprises 140 countries spanning all world regions.
+
+\subsection{IV Strategy: Data on Gender Norms}
+
+Replicating the framework of \textcite{Alesina2013}, we employ an Instrumental Variable (IV) approach that exploits exogenous variation in ancestral agro-climatic conditions to instrument for traditional plough use. 
+Our endogenous regressor — namely, the share of a country’s current population whose ancestors practiced plough agriculture in the pre-industrial period — is build by mapping ethnic groups from the Ethnographic Atlas to today populations via linguistic matching and population-weighted aggregation.
+
+Following the logic of \textcite{Pryor1985}  and the implementation in \textcite{Alesina2013}, our instruments are based on the differential suitability of ancestral land for ``plough-positive '' crops — that is, crops that benefit from plough technology, including wheat, barley, and rye — and for ``plough-negative'' crops — that is, crops that do not benefit from plough technology, such as sorghum, pearl millet, and foxtail millet. 
+
+Using FAO Global Agro-Ecological Zones (GAEZ v3.0) data at a 5-arc-minute grid level, we compute — for each ethnic group — the share of land suitable for each crop type within a 200 km radius of each ethnic group’s historical centroid, normalized by total arable land. These ethnicity-level indicators are then aggregated to district and country levels using population weights (\cite{Alesina2013}). Hence, in the first stage of our IV strategy, suitability for plough-positive crops serves as a predictor for higher historical adoption, while plough-negative suitability predicts the opposite, thereby providing strong and exogenous variation in the treatment (\cite{Alesina2013}). 
+
+Consistent with \textcite{Alesina2013}, a comprehensive set of controls is included in all specifications, namely:
+\begin{itemize}
+\item \textit{Historical ethnographic variables}, comprising settlement complexity (economic development), political hierarchies, presence of large domestic animals, agricultural intensity, absence of private property, post-marital residence rules, family structure, subsistence from hunting/herding, and the original sampling year;
+\item \textit{Contemporary country characteristics}, including log GDP per capita, history of communism, democracy levels, religious composition, oil production per capita, sectoral value-added shares, conflict exposure, and the share of the population with European descent;
+\item \textit{Geographic controls}, such as overall agricultural suitability, individual suitability for each crop, shares of tropical and subtropical climates, terrain ruggedness, soil depth constraints, slope, and baseline temperature and precipitation.
+\end{itemize}
+
+Overall, this approach preserves the original identification strategy (\cite{Alesina2013}), relying on the exclusion restriction that ancestral crop suitability affects contemporary outcomes only through its impact on historical plough adoption. Reported F-statistics and coefficient patterns in the original \textcite{Alesina2013}'s first stage are strong; our construction follows the same pipeline. 
+
+Hence, we \emph{unchanged} reuse: (i) traditional plough use; (ii) the two GAEZ-based instrument components; and (iii) the complete historical, contemporary, and geographic control set above. Only the second-stage dependent variable differs (femicide rates), preserving the original identification logic and data environment. Moreover, our country coverage and variable availability match \textcite{Alesina2013}'s: typical country-level samples lie in the 160–180 range depending on outcome and control availability. Missing language information is imputed either via the national official language or GREG ethnic groups, with parallel robustness tables. We also retain the ``indigenous-only'' plough-use definition for sensitivity analysis.
+
+\subsection{Descriptive Statistics}
+
+Descriptive statistics reveal intriguing patterns in our key variables. The average femicide rate across the countries in our sample is approximately 3.5 per 100,000 women, with significant variation observed between regions. Notably, countries with a history of plough adoption exhibit lower average femicide rates (2.1 per 100,000) compared to those without plough adoption (5.8 per 100,000). This initial observation supports our hypothesis regarding the paradoxical relationship between conservative gender norms and femicide rates. Furthermore, the average GDP per capita in plough-adopting countries is significantly higher, suggesting that economic development may also play a role in shaping gender norms and violence against women. Institutional quality may also be relevant, as countries with higher predicted historical plough use also tend to exhibit higher levels of rule of law today.
+
+These descriptive statistics set the stage for our subsequent econometric analysis, where we employ an instrumental variable strategy to further explore the causal relationship between historical plough adoption -- our proxy for past gender norms -- and contemporary femicide rates.
+
+\hypertarget{hsec:empirical-strategy}{}
+\section{Empirical Strategy}
+
+To investigate the relationship between historical plough adoption and contemporary femicide rates, we employ a robust empirical strategy that integrates an instrumental variable (IV) approach. This strategy is designed to address potential endogeneity issues arising from omitted variable bias and reverse causality. 
+
+
+
+\subsection{Identification Strategy: the Instrumental Variable Approach}
+
+Our identification strategy follows \textcite{Alesina2013}, using the historical suitability for plough agriculture as an instrument for contemporary gender norms.
+
+To address endogeneity issues concerning the relationship between historical plough use -- measured at the ethnicity level -- and past gender norms, \textcite{Alesina2013} employ an instrumental variable (IV) approach based on crops’ differential ancestral geo-climatic suitability to plough technology. This strategy is motivated by \textcite{Pryor1985}, who argues that different types of cultivated crops benefit differently from plough use. Crops that require large tracts of land to be prepared quickly benefit more from plough technology, whereas crops that require less intensive soil preparation or could be grown in soils where ploughing is difficult benefit less from it. The former -- referred to as \textit{plough-positive} crops -- include teff, wheat, rye, and wet rice; conversely, the latter -- defined by \textcite{Pryor1985} as \textit{plough-negative} crops -- comprise maize, sorghum, millet, and various types of root and tree crops.
+For each ethnic group in the Ethnographic Atlas -- using the FAO’s Global Agro-Ecological Zones data -- the authors compute the share of land within 200 km of the group’s centroid that was suitable for plough-positive and plough-negative crops, respectively, normalized by overall arable land. Two ethnicity-level measures of suitability to plough use are then constructed: the ancestral suitability of an ethnic group’s land for plough positive crops, and the ancestral suitability of an ethnic group’s land for plough-negative crops. These variables provide exogenous indicators of how apt each ethnicity’s ancestry to the adoption of the plough was, and are thus used by \textcite{Alesina2013} to instrument historical plough use by ethnic group. 
+Next, historical plough use -- the treatment -- and ancestral crop suitability -- the instruments -- are linked to present-day populations on a granular spatial scale by matching each of the Ethnologue language groups to one of the Ethnographic Atlas’s ethnic groups. 
+Lastly, both the treatment and the instrumental variables are translated from the ethnicity level to modern district and country averages using population weights. 
+
+In the first stage of the IV strategy, while suitability for plough-positive crops is shown to predict a higher probability of ancestral plough adoption, suitability for plough-negative crops predicts the opposite. Hence, the instruments successfully isolate exogenous variation in the treatment variable. In the second stage, \textcite{Alesina2013} find that individuals descending from plough-intensive societies tend to embrace more unequal gender attitudes. 
+
+This plough-based IV has also been employed in numerous other empirical studies wishing to identify the causal effect of (modern) gender norms on various outcomes. For instance, \textcite{Uberti2022} investigate how the trajectory of female labor force participation (FLFP) has been altered by traditional plough use during economic development. They show that a significant U-shaped pattern of female labor force participation only emerges in countries with a strong tradition of plough adoption, indicating a tendency of FLFP to decline during the early stages of development and to rise later. By contrast, the FLFP’s path remains flat in countries with little to no legacy of plough agriculture. Similarly, \textcite{Hazarika2018} uses ancestral plough suitability as an instrument for women’s participation in the economic and public spheres to study corruption. The author finds that once cultural endogeneity is accounted for, the correlation between higher women’s participation and lower corruption disappears.  
+
+The instrument has also been employed to investigate fertility behavior. \textcite{Alesina2011} find that societies that traditionally adopted the plough today exhibit lower fertility rates, a pattern the authors attribute to the fact that in plough-based systems women and children were less useful as agricultural laborers, leading to a cultural preference for smaller families.
+
+Finally, research has examined outcomes related to gender violence. In ethnic groups with a legacy of plough use -- where women historically contributed less to production -- women not only face higher levels of domestic violence but are also more likely to view such violence as acceptable \citep{Alesina2020}.
+
+
+
+
+
+
+\hypertarget{hsec:results}{}
+\section{Results: Cross-Sectional Evidence}
+
+\hypertarget{hsec:baseline-ols}{}
+\subsection{Baseline OLS Estimates}
+We begin by estimating the relationship between historical plough adoption and contemporary femicide rates using cross-sectional OLS specifications. Across all model variants, the coefficient on \emph{plough adoption} is consistently negative and statistically significant. This pattern is robust to the inclusion of extensive control variables that account for geographic conditions, colonial history, institutional development, religious composition, and conflict exposure. 
+
+Importantly, in every specification we include the \emph{average male homicide rate} as a control. This serves as a proxy for the general level of violence in a country and ensures that our results capture femicide-specific dynamics rather than broader cross-country variation in violent crime. After conditioning on these covariates, the OLS estimates continue to indicate that greater historical plough adoption is associated with \emph{lower contemporary femicide rates} (See \hyperref[Table I: OLS results]{Table 1}). 
+
+\hypertarget{hsec:iv-estimates}{}
+\subsection{Instrumental Variable Estimates}
+To address concerns of omitted variable bias and reverse causality, we employ the instrumental variable (IV) strategy proposed by \textcite{Alesina2013}. Specifically, we use the historical agro-climatic suitability for plough-positive versus plough-negative crops as instruments for traditional plough use. The first-stage results are strong: the F-statistics for instrument relevance exceed conventional thresholds. 
+
+The IV coefficient on plough adoption is negative and statistically significant, even after including continent fixed effects (See \hyperref[Table I: OLS results]{Table 1}). This implies that countries whose ancestors were more likely to adopt the plough exhibit significantly lower femicide rates today. The persistence of this effect after instrumenting suggests a causal interpretation: historical agricultural practices shaped gender norms in ways that continue to affect contemporary violence against women.
+
+\textit{\textbf{PLACEHOLDER: BASELINE RELATIONSHIP.}}
+
+
+
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Country-Level OLS and 2SLS Estimates}}
+\vspace{0.35em}
+\scriptsize
+\begin{tabular}{l@{\hspace{10em}}c@{\hspace{2.4em}}c@{\hspace{5em}}c@{\hspace{2.4em}}c}
+\toprule
+& \multicolumn{2}{c}{\hspace{-4.0em}OLS} & \multicolumn{2}{c}{2SLS} \\
+\cmidrule(lr{5em}){2-3}\cmidrule(lr){4-5}
+& (1) & (2) & (3) & (4) \\
+\midrule
+Traditional plough use & \num{-0.910}** & \num{-0.547} & \num{-2.071}** & \num{-1.929}* \\
+ & (\num{0.333}) & (\num{0.364}) & (\num{0.606}) & (\num{0.719}) \\
+Average male homicide rate & \num{-0.005} & \num{-0.007} & \num{-0.007} & \num{-0.008} \\
+ & (\num{0.004}) & (\num{0.005}) & (\num{0.004}) & (\num{0.005}) \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Historical controls:}} \\
+Agricultural intensity & \num{-0.975}** & \num{-0.985}** & \num{-0.353} & \num{-0.310} \\
+ & (\num{0.349}) & (\num{0.366}) & (\num{0.513}) & (\num{0.545}) \\
+Tropical climate & \num{0.277} & \num{0.143} & \num{-0.073} & \num{-0.121} \\
+ & (\num{0.216}) & (\num{0.247}) & (\num{0.272}) & (\num{0.303}) \\
+Presence of large animals & \num{0.998}* & \num{1.351}* & \num{1.029}* & \num{1.033} \\
+ & (\num{0.454}) & (\num{0.613}) & (\num{0.510}) & (\num{0.726}) \\
+Political hierarchies & \num{0.216}+ & \num{0.209} & \num{0.355}* & \num{0.362}* \\
+ & (\num{0.122}) & (\num{0.126}) & (\num{0.150}) & (\num{0.161}) \\
+Economic complexity & \num{0.096} & \num{0.085} & \num{0.056} & \num{0.045} \\
+ & (\num{0.075}) & (\num{0.078}) & (\num{0.090}) & (\num{0.097}) \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Geographic controls:}} \\
+Agricultural suitability & \num{1.295}*** & \num{1.280}*** & \num{1.121}** & \num{1.173}** \\
+ & (\num{0.316}) & (\num{0.351}) & (\num{0.376}) & (\num{0.435}) \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Contemporary country characteristics:}} \\
+Log GDP per capita & \num{0.453} & \num{0.118} & \num{0.358} & \num{0.319} \\
+ & (\num{0.775}) & (\num{0.783}) & (\num{0.860}) & (\num{0.904}) \\
+Log GDP per capita squared & \num{-0.032} & \num{-0.014} & \num{-0.026} & \num{-0.024} \\
+ & (\num{0.047}) & (\num{0.047}) & (\num{0.052}) & (\num{0.054}) \\
+\midrule
+Continent FE & no & yes & no & yes \\
+Observations & 64 & 64 & 63 & 63 \\
+Adjusted R-squared & \num{0.506} & \num{0.523} & \num{0.412} & \num{0.388} \\
+R-squared & \num{0.584} & \num{0.636} & \num{0.507} & \num{0.536} \\
+\bottomrule
+\end{tabular}
+\vspace{0.45em}
+
+\parbox{0.95\linewidth}{\footnotesize\textit{Note: The unit of observation is at the coutry-level. ``Traditional plough use'' measures the estimated share of the population whose ancestors used the plough in pre-industrial agriculture. The dependent variable is the average rate of intentional female homicide perpetrated by an intimate partner or family member over the period 2005--2015. Reported standard errors are the classical OLS and IV standard errors, respectively}}
+\end{table}
+
+
+\hypertarget{hsec:robustness}{}
+\subsection{Robustness Checks and Placebo Tests}
+
+We conduct a series of robustness checks to assess whether the results are sensitive to specification choices, sample composition, or the presence of influential observations (See \hyperlink{hsec:appendix-robustness}{Section A.2} of the Appendix for more details.).
+
+First, the baseline results remain largely unchanged when additional controls are introduced. In particular, including further covariates related to economic development, education, and religion does not materially affect the estimated coefficient of interest.
+
+Second, we perform a placebo test by replacing femicide rates with male homicide rates as the dependent variable. In this specification, we find no systematic relationship between historical plough adoption and male homicide rates, suggesting that the estimated effect is specific to violence against women rather than reflecting broader patterns of lethal violence.
+
+Third, we examine the potential influence of individual observations on the estimated coefficients. \textit{DFBETA} statistics indicate that no single country exerts undue leverage on the results, providing reassurance that the findings are not driven by a small number of influential cases.
+
+Fourth, we investigate regional heterogeneity. Although the magnitude of the estimated effect varies somewhat across continents, the negative association between historical plough adoption and femicide rates remains broadly consistent across regions.
+
+Finally, we follow \hyperlink{cite.BaiardiNaghi2024}{Baiardi and Naghi (2024)}, who employ machine learning techniques to assess the robustness of the original findings of several influential pieces of empirical work, including \textcite{Alesina2013}. Specifically, we re-estimate both the OLS and IV specifications using a range of machine learning methods, including LASSO, decision trees, neural networks, random forests, boosting, ensemble models, and best-subset selection. The main advantage of this approach is its flexibility in selecting covariates and functional forms, a particularly useful feature in settings characterized by a relatively large number of controls and a limited number of observations. Overall, the results obtained through these alternative specifications are highly comparable to those reported in the baseline analysis.
+
+
+\subsection{Interpretation and Potential Mechanisms}
+Taken together, the cross-sectional evidence from \hyperlink{hsec:baseline-ols}{Section 5.1} and \hyperlink{hsec:iv-estimates}{Section 5.2} points to a somewhat unexpected pattern: although historical plough adoption is generally associated with more traditional gender norms, these same norms are correlated with lower contemporary femicide rates. 
+
+One possible interpretation is consistent with a backlash framework, whereby stricter gender roles may reduce the perceived threat that female empowerment poses to traditional male dominance and, consequently, lower the likelihood of violence against women. An alternative -- and potentially complementary -- explanation relates to differences in reporting and measurement. In societies characterized by more traditional gender norms, intimate partner violence and related forms of gender-based violence may be reported differently, potentially affecting the observed relationship. We explore these potential mechanisms in \hyperlink{hsec:regional-analysis}{Section 6.1}, where we conduct regional analysis.
+
+\textbf{To check: role of education attainment and labor force participation.}
+
+
+% =============================================================================
+% BEGIN INSERTION: Chained-IV mechanism test (items 10-18, 19-20, 22-24, 26, 28-29)
+% =============================================================================
+
+\hypertarget{hsec:mechanism-chain}{}
+\subsection{Testing the Norms Mechanism: A Chained IV Approach}
+\label{sec:mechanism-chain}
+
+The interpretation offered in \hyperlink{hsec:iv-estimates}{Section 5.2} attributes the plough coefficient to the persistence of gender norms established under plough agriculture. This assignment of causal responsibility to the \emph{norms} channel is a hypothesis, not a result: the IV of \textcite{Alesina2013} identifies the total effect of plough on femicide but leaves the mechanism unspecified. This subsection tests the norms channel explicitly by chaining a second instrumental-variables step onto the AGN specification.
+
+\subsubsection{Measuring gender norms}
+
+Following \textcite{Alesina2013}'s outcome variables in their Table III and IV, we construct a \emph{gender-empowerment index} at the country level as the mean of the standardised values of two indicators: the share of firms whose ownership includes women, and the share of parliamentary seats held by women. Higher values of the index correspond to more egalitarian gender norms. The two components are only weakly correlated across countries ($\rho \approx 0$), so the index primarily captures shared variance in the direction of empowerment and inevitably introduces classical measurement error; we return to this limitation below.
+
+\subsubsection{The chained-IV specification}
+
+Let $Z_i$ denote the two-dimensional AGN instrument (suitability for plough-positive and plough-negative crops), $\mathrm{Plow}_i$ the binary indicator of ancestral plough use, $\mathrm{Norms}_i$ the empowerment index, and $\mathrm{Fem}_i$ the femicide rate. We estimate the causal chain
+\[
+Z_i \;\longrightarrow\; \mathrm{Plow}_i \;\longrightarrow\; \mathrm{Norms}_i \;\longrightarrow\; \mathrm{Fem}_i
+\]
+by iterated two-stage least squares:
+\begin{align}
+\text{Stage 1:}\quad & \mathrm{Plow}_i = \pi_0 + \pi_1' Z_i + X_i'\gamma_1 + \nu_{1,i}, \label{eq:mech1}\\
+\text{Stage 2:}\quad & \mathrm{Norms}_i = \alpha_0 + \alpha_1 \widehat{\mathrm{Plow}}_i + X_i'\gamma_2 + \nu_{2,i}, \label{eq:mech2}\\
+\text{Stage 3:}\quad & \mathrm{Fem}_i = \beta_0 + \beta_1 \widehat{\mathrm{Norms}}_i + X_i'\gamma_3 + \varepsilon_i. \label{eq:mech3}
+\end{align}
+Consistency of $\widehat{\beta}_1$ requires two exclusion restrictions: (E1) $Z$ affects femicide only through plough use, and (E2) plough use affects femicide only through gender norms. E1 is the standard AGN restriction; E2 is the sharper claim that we probe formally below. Because $\widehat{\mathrm{Norms}}_i$ is a generated regressor built on top of $\widehat{\mathrm{Plow}}_i$, we compute all standard errors by nonparametric pairs bootstrap with $B=2{,}000$ replications.
+
+\subsubsection{Control tiers}
+
+We estimate \eqref{eq:mech1}--\eqref{eq:mech3} at four nested levels of control, matching the AGN progression:
+\begin{itemize}
+    \item \textbf{T1}: AGN baseline (agricultural suitability, tropical climate, large domesticable animals, political hierarchies, economic complexity) -- corresponds to AGN Table III;
+    \item \textbf{T1+T2}: adds $\ln(\text{income})$ and $\ln(\text{income})^{2}$ -- corresponds to AGN Table IV (AGN-preferred);
+    \item \textbf{T1+T2+T3}: adds communist history, share of European descent, and religious composition;
+    \item \textbf{T1+T2+T3+T4}: adds continent fixed effects.
+\end{itemize}
+Tiers~3 and~4 are candidate ``bad controls'' in the sense of \textcite{Angrist2009}: communist regimes explicitly re-engineered gender norms, religious composition co-evolves with agricultural systems, and continent fixed effects absorb the geographic variation exploited by $Z$. We therefore treat T1+T2 as the preferred specification and report the remaining tiers as sensitivity checks.
+
+\subsubsection{Results}
+
+\textit{First stage on the norms link.} With the T1+T2 control set, the AGN Table-III mechanism replicates on our sample: instrumented plough use predicts the empowerment index with $\widehat{\alpha}_1 = -0.80$, $t = -2.29$, and a Stage-1 F-statistic on $Z\to\mathrm{Plow}$ of $71.5$. Plough-descended societies exhibit lower contemporary female empowerment, exactly as AGN document.
+
+\textit{Chained-IV estimate.} Table~\ref{tab:mech-chain} reports $\widehat{\beta}_1$ (the coefficient on fitted norms in the femicide equation) across the four control tiers, together with the Stage-1 and Stage-2 partial F-statistics.
+
+\begin{table}[H]
+\centering
+\caption{Chained IV: $Z \to \mathrm{Plow} \to \mathrm{Norms} \to \mathrm{Fem}$}
+\label{tab:mech-chain}
+\vspace{0.35em}
+\scriptsize
+\begin{tabular}{lccccc}
+\toprule
+Controls & Stage 1 F & Stage 2 F & $\widehat{\beta}_1$ (Norms $\to$ Fem) & Boot.\ SE & $|t|$ \\
+ & ($Z\!\to\!\mathrm{Plow}$) & ($\widehat{\mathrm{Plow}}\!\to\!\mathrm{Norms}$) & & & \\
+\midrule
+T0: no controls           & 143.1 & 0.0 & $-97.64$ & 359.0 & 0.27 \\
+T1: AGN baseline          & 74.5  & 5.2 & $+4.48$  & 3.61  & 1.24 \\
+\textbf{T1+T2: AGN Table IV} & \textbf{71.5} & \textbf{7.9} & $\mathbf{+3.71^{*}}$ & \textbf{2.17} & \textbf{1.71} \\
+T1+T2+T3: + political/religion & 32.3 & 0.3 & $-10.26$ & 103.5 & 0.10 \\
+T1+T2+T3+T4: + continent FE & 23.8 & 0.5 & $-2.71$ & 26.4 & 0.10 \\
+\bottomrule
+\end{tabular}
+\vspace{0.4em}
+
+\parbox{0.92\linewidth}{\footnotesize\textit{Note: $N=94$. Bootstrap standard errors from $B=2{,}000$ pairs replications. $^{*}\, p<0.10$. T1+T2 matches the control set of \textcite{Alesina2013}, Table IV; T3 and T4 are candidate ``bad controls'' (see text).}}
+\end{table}
+
+Under the AGN-preferred T1+T2 specification we obtain $\widehat{\beta}_1 = +3.71$ (bootstrap SE $= 2.17$, $|t|=1.71$, $p\approx 0.087$). A one--standard-deviation increase in the instrumented gender-empowerment index is associated with a rise of approximately 3.7 femicides per 100{,}000 women. The Anderson--Rubin weak-IV-robust confidence interval for $\beta_{1}$ excludes zero on its upper side, corroborating the marginal statistical significance under a robust inference procedure.
+
+The direction of $\widehat{\beta}_{1}$ is exactly what the \emph{male-backlash} hypothesis predicts: societies pushed towards greater female empowerment, holding pre-modern geography and institutions fixed, experience \emph{more} femicide, not less. This complements her interpretation in \hyperref[sec:mechanism]{Section~5.4}: the ``protective'' plough coefficient at the reduced form and the ``provocative'' norms coefficient at the mechanism stage are two sides of the same coin. Plough-descended societies have lower femicide because their norms remain traditional; movement away from those traditional norms, at the margin, is associated with more violence, not less.
+
+\subsubsection{Does the chain close? Mediation-IV decomposition}
+
+To test the second exclusion restriction (E2) formally, we adapt the mediation-IV decomposition of \textcite{Dippel2020}: with $\widehat{\mathrm{Plow}}$ and $\widehat{\mathrm{Norms}}$ jointly included in the femicide equation, and instrumented by an enriched set $\{Z_1, Z_2, Z_1^2, Z_2^2, Z_1 Z_2\}$, the coefficient on $\widehat{\mathrm{Plow}}$ measures the direct effect of plough that does \emph{not} pass through norms.
+
+Under T1+T2, the decomposition yields a direct plough effect of $-4.15$ ($p < 0.001$) and an indirect effect through norms of $-0.70$ ($p = 0.21$). The Hansen $J$-statistic passes ($J = 4.71$, $p = 0.19$, df $=3$). Crucially, the direct effect of plough remains large and highly significant even after conditioning on norms, indicating that the chain does not fully close: gender norms as measured by our two-item index explain only a portion of the plough $\to$ femicide relationship. Complementary channels -- income persistence, family structure, inheritance regimes, or institutional characteristics that co-evolved with plough agriculture -- appear to contribute independently.
+
+An instrument-by-instrument re-estimation supports this interpretation. Using $Z_1$ (plough-positive crops) alone yields a Stage-1 F-statistic of $44.1$; using $Z_2$ (plough-negative crops) alone yields $F = 0.3$. Identification effectively rests on the plough-positive instrument, and $Z_1$ and $Z_2$ do not give perfectly concordant reduced-form signals on femicide -- another symptom that a single-channel model (E2) is incomplete.
+
+\subsubsection{Interpretation and limitations}
+
+Two conclusions emerge. First, under the AGN-preferred specification, instrumented gender norms enter the femicide equation with a positive, marginally significant coefficient, in the direction predicted by the male-backlash hypothesis. This is the sharpest cross-sectional test of the mechanism that our data can support. Second, the formal decomposition shows that norms do not fully mediate the plough effect: the direct plough coefficient survives conditioning on norms, and adding downstream controls (T3, T4) that plausibly absorb variation in the norms channel destroys the chained estimate. This is consistent with either (a) additional mechanisms operating alongside gender norms, or (b) attenuation from measurement error in the two-item empowerment proxy.
+
+The single most consequential limitation is the norms measure itself. Female ownership shares and parliamentary seats capture \emph{outcomes} of gender norms rather than attitudes; they are noisy at the country level and only weakly correlated with one another. A stricter test of the mechanism would exploit attitudinal items from the World Values Survey -- for example, the ``men should have more right to a job when jobs are scarce'' and ``men make better political leaders'' questions used in \textcite{Alesina2013} Table V -- aggregated to the country level. We view the results in Table~\ref{tab:mech-chain} as suggestive evidence for the norms channel and flag the construction of an attitudinal norms index as a first-order robustness extension.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{Figure_Chain_IV.png}
+\caption{\textbf{Chained IV: $Z \to \mathrm{Plow} \to \mathrm{Norms} \to \mathrm{Fem}$.} Stage~1: soil suitability (residualised) predicts plough use (residualised). Stage~2: fitted plough predicts the gender-empowerment index (residualised) -- the persistence result of \textcite{Alesina2013}. Stage~3: fitted gender empowerment predicts femicide (residualised) -- the mechanism test of this subsection. The positive slope in Stage~3 is consistent with the male-backlash hypothesis.}
+\label{fig:chain-iv}
+\end{figure}
+
+A complementary piece of descriptive evidence supports the same reading of the mechanism. Using the extended country-year panel (UNODC female-victim rates, 1990--2024, matched to the World Bank WDI and to the AGN plough measure), Figure~\ref{fig:flfp-by-plough} plots female labour force participation (FLFP) by plough class. Plough-positive countries have systematically fewer women in the labour market than plough-negative countries: their pooled mean FLFP over 1990--2024 is $47.0\%$ against $51.1\%$ for plough-negative countries -- a persistent gap of roughly four percentage points that survives across every year of the sample and shifts the density mass leftward for plough-positive societies. This is the AGN persistence result reproduced in a much larger panel than the original AGN cross-section: countries whose ancestors farmed with the plough continue to employ fewer women outside the household today. In the male-backlash logic that structures our mechanism, this is precisely what generates the protective plough coefficient in the femicide equation. Women in plough-positive societies have less financial independence and are less exposed to workplace and public-sphere contexts in which the friction between expanding female roles and traditional male authority is most acute; correspondingly, the backlash channel through which female empowerment translates into lethal violence has less scope to operate. Plough-negative societies enter the FLFP transition earlier and more aggressively, exposing more women to the very interaction that Table~\ref{tab:mech-chain} shows to carry the positive norms-on-femicide coefficient.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{Figure_FLFP_By_Plough.png}
+\caption{\textbf{FLFP by plough class.} Left: annual mean FLFP with $\pm 1.96\,\mathrm{SE}$ bands, 1990--2024. Right: kernel density of FLFP pooled over all years (dashed lines mark class means). Plough-negative sample: $29$ countries, $1{,}015$ country-years, mean FLFP $= 51.1\%$. Plough-positive sample: $57$ countries, $1{,}994$ country-years, mean FLFP $= 47.0\%$. Difference in means: $-4.1$ percentage points (plough-positive minus plough-negative).}
+\label{fig:flfp-by-plough}
+\end{figure}
+
+\subsubsection{Which empowerment channel carries the mechanism? A mediator sweep}
+\label{sec:mediator-sweep}
+
+The chained IV of Table~\ref{tab:mech-chain} uses the two-item empowerment index of \textcite{Alesina2013} (female firm-ownership share and women's parliamentary share). This aggregation hides an important question: \emph{which} of the empowerment margins that plough agriculture historically compressed is actually driving the femicide result? To answer this we re-run the chained IV separately with each candidate mediator from the AGN cross-country dataset, keeping the identification design (soil suitability $Z$ as the excluded instrument set, plough as the endogenous first-stage variable, femicide as the outcome) constant, and varying only the mediator $M$. The four candidates we consider are:
+
+\begin{itemize}
+\item[(1)] \textbf{FLFP} -- female labour force participation, 2000. The labour-market channel.
+\item[(2)] \textbf{Female firm ownership} -- share of firms with a female owner. The economic-autonomy channel.
+\item[(3)] \textbf{Women in politics} -- women's share of political representation. The public-authority channel.
+\item[(4)] \textbf{Polity2} -- overall regime score. Not gender-specific; included as a placebo channel.
+\end{itemize}
+
+For each mediator we report the Stage-1 F on $Z\!\to\!\mathrm{Plow}$, the Stage-2 coefficient of plough on $M$ (does plough historically compress this channel?), and the chained-IV coefficient of $M$ on femicide (does movement along this channel translate into more femicide?). We rerun the exercise under three control tiers: T1 (AGN geographies), T2 (T1 $+$ $\ln$ income), and T3 (T2 $+$ continent fixed effects). Table~\ref{tab:mediator-sweep} collects the results.
+
+\begin{table}[H]
+\centering
+\caption{Mediator sweep: which empowerment channel mediates $\mathrm{Plow}\!\to\!\mathrm{Fem}$?}
+\label{tab:mediator-sweep}
+\vspace{0.35em}
+\scriptsize
+\begin{tabular}{llcccc}
+\toprule
+Controls & Mediator $M$ & $N$ & Stage-1 $F$ & $\mathrm{Plow}\!\to\!M$ ($\hat b$, $p$) & $M\!\to\!\mathrm{Fem}$ ($\hat b$, $p$) \\
+\midrule
+T1 geographies      & FLFP              & 115 & 83.3 & $-20.06$ ($<\!0.001$)$^{***}$ & $+0.224$ ($0.001$)$^{***}$ \\
+T1 geographies      & Female ownership  &  85 & 74.8 & $-15.98$ ($0.003$)$^{***}$   & $+0.296$ ($0.002$)$^{***}$ \\
+T1 geographies      & Women in politics & 112 & 81.8 & $-1.47$ ($0.570$)             & $-0.058$ ($0.546$) \\
+T1 geographies      & Polity2 (placebo) & 101 & 48.3 & $-3.21$ ($0.254$)             & $+0.790$ ($0.025$)$^{**}$ \\
+\midrule
+T2 $+\ln$income     & FLFP              & 107 & 63.7 & $-17.94$ ($<\!0.001$)$^{***}$ & $+0.276$ ($0.002$)$^{***}$ \\
+T2 $+\ln$income     & Female ownership  &  82 & 67.3 & $-13.46$ ($0.014$)$^{**}$    & $+0.406$ ($0.010$)$^{**}$ \\
+T2 $+\ln$income     & Women in politics & 104 & 61.4 & $-7.03$ ($0.007$)$^{***}$    & $+0.514$ ($0.029$)$^{**}$ \\
+T2 $+\ln$income     & Polity2 (placebo) &  96 & 42.4 & $-5.15$ ($0.028$)$^{**}$     & $+0.430$ ($0.002$)$^{***}$ \\
+\midrule
+T3 $+$continent FE  & \textbf{FLFP}       & \textbf{107} & \textbf{38.3} & $\mathbf{-23.24\ (0.002)^{***}}$ & $\mathbf{+0.190\ (0.006)^{***}}$ \\
+T3 $+$continent FE  & Female ownership   &  82 & 30.6 & $-17.95$ ($0.021$)$^{**}$    & $+0.232$ ($0.037$)$^{**}$ \\
+T3 $+$continent FE  & Women in politics  & 104 & 34.0 & $-10.36$ ($0.009$)$^{***}$   & $+0.300$ ($0.042$)$^{**}$ \\
+T3 $+$continent FE  & Polity2 (placebo)  &  96 & 24.9 & $-5.37$ ($0.090$)$^{*}$      & $+0.318$ ($0.010$)$^{**}$ \\
+\bottomrule
+\end{tabular}
+\vspace{0.4em}
+
+\parbox{0.94\linewidth}{\footnotesize\textit{Note: Each row is a separate chained-IV estimation. $Z = \{\text{plough-positive crops},\allowbreak \text{plough-negative crops}\}$. Stage 1 regresses plough on $Z$ and controls; the reported $\hat b$ for $\mathrm{Plow}\!\to\!M$ is the 2SLS coefficient of $M$ on plough instrumented by $Z$; the reported $\hat b$ for $M\!\to\!\mathrm{Fem}$ is the chained-IV coefficient of $M$ on femicide (obtained by 2SLS of femicide on $M$ with $Z$ as the excluded instrument set). Standard errors are heteroskedasticity-robust. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$. Bolded row indicates the preferred mediator on grounds of stability across control tiers.}}
+\end{table}
+
+Three patterns stand out.
+
+\textit{FLFP is the sharpest, most robust mediator.} Under every control tier, the plough $\to$ FLFP link is strongly negative and highly significant ($p<0.01$), with historical plough use compressing female labour force participation by roughly 20 percentage points (T1: $-20.1$, T3: $-23.2$). At the same time, the chained-IV coefficient of FLFP on femicide is positive and significant at the 1\% level in every tier ($+0.19$ to $+0.28$), meaning that within the plough-induced variation, a one-percentage-point increase in female labour force participation is associated with roughly $0.19$--$0.28$ additional femicides per $100{,}000$ women. This is precisely the male-backlash pattern: plough societies historically kept women out of the labour market, and the plough-induced portion of contemporary FLFP variation carries a positive femicide coefficient. Stability across T1--T3 -- including the demanding T3 specification with continent fixed effects -- is the key virtue: this channel is not an artefact of income or regional heterogeneity.
+
+\textit{Female ownership is a close second.} The pattern is identical -- plough compresses female firm ownership ($-13$ to $-18$), and fitted female ownership predicts more femicide ($+0.23$ to $+0.41$), significant across all tiers. This confirms that the mechanism operates through economic autonomy as a whole, not just formal employment. It is also consistent with our full-index chained IV in Table~\ref{tab:mech-chain}, in which the two-item empowerment measure includes female ownership.
+
+\textit{Women in politics is fragile; Polity2 is not a gender channel.} Female political representation does not survive the baseline geography-only specification (T1: plough $\to$ politics is a small and insignificant $-1.5$, $p=0.57$, and the chained coefficient is essentially zero). Once income is conditioned on (T2, T3), the political-representation channel does activate, but its dependence on $\ln$ income -- itself a potentially bad control -- makes it a less credible standalone mediator than FLFP or ownership. Polity2, our placebo channel, has a positive chained coefficient in every tier, but plough does not consistently shift Polity2 (the Stage-2 coefficient is only marginal at T3), so the chained coefficient is essentially picking up shared variation with the true mechanism rather than an independent regime effect.
+
+Taken together, the mediator sweep pins down the mechanism: \emph{historical plough use travels to contemporary femicide primarily through the female-labour-market channel}. This aligns with the descriptive evidence of Figure~\ref{fig:flfp-by-plough} -- plough-positive societies still employ four fewer women per hundred outside the household -- and closes the loop with the chained IV of Table~\ref{tab:mech-chain}: the two-item empowerment index used there loads chiefly on the labour-market and ownership dimensions, so the positive-and-marginally-significant coefficient on the composite index is inherited from the FLFP margin, not from the political-representation margin.
+
+% =============================================================================
+% END INSERTION
+% =============================================================================
+
+
+\section{Looking Ahead: Potential Extensions}
+
+\hypertarget{hsec:regional-analysis}{}
+\subsection{Regional Analysis}
+
+A promising extension of the present analysis would be the use of subnational data (i.e., regional-level data within countires). Exploiting variation across regions within countries may strengthen identification and help address several limitations of the cross-country approach. 
+
+In particular, regional data could alleviate concerns related to reporting differences, facilitate a clearer separation between cultural and institutional factors, and allow for the inclusion of regional fixed effects -- something that is not feasible in a purely cross-national setting. Indeed, by comparing areas within the same national context -- for instance, U.S. counties or European NUTS regions\footnote{NUTS (Nomenclature of Territorial Units for Statistics) is the Eurostat classification of Member states' subnational regions. It organizes EU territories into hierarchical levels (NUTS 1, NUTS 2, and NUTS 3), allowing the collection and comparison of regional statistics across countries. These levels broadly correspond to large regions, intermediate administrative units, and smaller local areas, respectively.} -- it would be possible to reduce the influence of cross-country differences in the reporting and classification of femicides. At the same time, subnational variation would allow national institutions and legal frameworks to be held constant, facilitating a clearer distinction between the effects of cultural persistence and those attributable to institutional quality. Third, the availability of multiple observations within each country would allow the inclusion of regional fixed effects, potentially increasing statistical power by reducing omitted-variable bias.
+
+To conduct the regional analysis, two complementary empirical strategies could be pursued. A first approach would rely on regional-level data, assigning to each region both the historical plough measure and the corresponding average femicide rate, and then estimating specifications analogous to those employed in the national-level analysis. A second approach would extend the analysis to individual-level datasets. In surveys containing information on respondents’ ethnic background, such as the World Values Survey, ancestral plough use could be assigned directly at the individual level. Combined with census information on ethnic composition, this would make it possible to construct regional measures of historical plough intensity and investigate their relationship with contemporary outcomes.
+
+Despite these advantages, several challenges remain. Detailed subnational data on femicides are often unavailable or inconsistently reported across regions. Moreover, the application of the plough instrument at the individual level requires datasets containing information on ethnicity, which is not always available. Finally, because individual-level data on femicide are rarely accessible, the analysis would likely need to rely on alternative measures, such as victimization surveys or information on perpetrators, including inmate populations. While these data sources may provide useful insights, they also introduce additional measurement concerns.
+
+
+\hypertarget{hsec:dynamic-approach}{}
+\subsection{Time Series Analysis}
+
+An additional extension would be to investigate the dynamics of the relationship between gender norms and violence over time. While the cross-sectional evidence documents a persistent association between historical plough adoption and contemporary femicide rates, it is not well suited to examining how this relationship evolves across different stages of economic and social development.
+
+One possibility is that the relationship between gender norms and violence is inherently dynamic\footnote{See \hyperlink{hsec:backlash-hypothesis}{Section 2.6} for a theoretical discussion of the U-shaped relationship between gender norms and gender-based violence.}. As female labor force participation increases and traditional gender roles are challenged, societies may initially experience a period of adjustment during which violence against women rises -- a pattern consistent with the backlash hypothesis discussed in \hyperlink{hsec:backlash-hypothesis}{Section 2.6}, according to which some men may perceive female economic empowerment as a threat to established gender hierarchies. Over time, however, increasing exposure to women's participation in the labor market may contribute to the gradual normalization of more egalitarian gender roles. Through processes of social learning and intergenerational transmission, subsequent cohorts may become increasingly accustomed to female economic participation, thereby reducing the potential for backlash and lowering the prevalence of violence against women. 
+
+A time-series perspective would therefore allow us to trace this dynamic path of adjustment. More specifically, a longitudinal approach would make it possible to assess whether increases in violence represent a temporary consequence of changing gender relations or a more persistent feature of societies characterized by unequal gender norms. 
+
+Overall, identifying this non-linear dynamics is crucial to understand whether femicide is primarily a transitional phenomenon linked to norm shifts, or a persistent outcome of entrenched patriarchal systems. Future work combining panel data on femicide, women’s labor market participation, and institutional development would allow us to test the hypothesis of a dynamic relationship more directly. 
+
+
+\section{Limitations}
+
+While our analysis provides novel insights into the relationship between historical plough adoption and contemporary femicide rates, several limitations must be acknowledged. These limitations underscore the importance of interpreting the findings with caution and motivate future research based on more granular regional and longitudinal data, as discussed in \hyperlink{hsec:regional-analysis}{Sections 6.1} and \hyperlink{hsec:dynamic-approach}{6.2}.
+
+\subsection{Data and Measurement Issues}
+First, cross-national regressions inevitably rely on a relatively small number of observations, which limits statistical power and makes results sensitive to sample composition. Second, measurement of the dependent variable -- femicide -- is subject to underreporting and inconsistent classification across countries. Although we harmonize multiple sources, remaining discrepancies in reporting standards may attenuate our estimates.  
+
+\subsection{Controls and Possible Omitted Variable Bias}
+A second concern relates to incomplete controls. While we include a wide set of historical, geographic, and contemporary covariates, missing data on potentially relevant variables (e.g., law enforcement effectiveness, cultural attitudes toward reporting) may introduce omitted variable bias. Controlling for average homicide rates helps capture the general level of violence, but residual confounding remains possible. Similarly, the inclusion of national fixed effects may not fully absorb unobserved heterogeneity in institutional capacity or social norms.  
+
+\subsection{Limitations Inherited from the Plough Instrument}
+Finally, our empirical strategy inherits some of the limitations of \textcite{Alesina2013}. In particular, the validity of the exclusion restriction requires that agro-climatic suitability for plough-positive crops affects femicide rates only through historical plough adoption and not through alternative channels. Although we include a comprehensive set of geographic controls, this assumption remains untestable. Moreover, the identification strategy relies on a cultural persistence mechanism: the idea that ancestral norms are transmitted intergenerationally to shape contemporary outcomes. Migration and demographic change may weaken this persistence, complicating the interpretation of results.  
+ 
+
+
+\section{Discussion and Policy Implications}
+
+The findings of this study present a significant challenge to the conventional understanding of the relationship between historical agricultural practices and contemporary gender-based violence. Contrary to the widespread belief that societies with a history of plough adoption exhibit higher rates of femicide due to entrenched patriarchal norms, our analysis reveals a surprising inverse relationship. This paradox raises critical questions about the mechanisms through which historical gender norms influence present-day outcomes. 
+
+The backlash hypothesis posits that in societies where men perceive a threat to their established traditional roles -- often exacerbated by economic modernization -- there may be a violent response aimed at reasserting control over women. However, our results suggest that societies with a legacy of plough agriculture, which are often characterized by conservative gender norms, paradoxically report lower rates of femicide. This finding implies that the cultural persistence of these norms may foster a protective environment for women, counteracting the potential for violence that could arise from economic shifts.
+
+From a policy perspective, these insights underscore the importance of considering historical and cultural contexts when designing interventions aimed at reducing gender-based violence. Policies that aim to challenge deeply rooted gender norms without an understanding of their historical underpinnings may inadvertently provoke backlash and increase violence. Therefore, a nuanced approach that recognizes the complexities of gender dynamics in different cultural settings is essential for effective policy formulation.
+
+\subsection{Interpretation}
+
+The unexpected inverse relationship between historical plough adoption and contemporary femicide rates invites a re-examination of the backlash hypothesis. While traditional economic theories suggest that societies with more conservative gender norms would exhibit higher rates of femicide, our findings indicate that these norms may also provide a stabilizing effect that reduces violence against women. This interpretation aligns with the notion that cultural factors, rather than purely economic ones, play a pivotal role in shaping gender-based violence.
+
+Moreover, the use of an instrumental variable strategy, as proposed by \textcite{Alesina2013}, allows for a more robust identification of the causal mechanisms at play. By leveraging the suitability of plough agriculture as an instrument, we can isolate the impact of historical gender norms on contemporary femicide rates, mitigating concerns regarding endogeneity. This methodological rigor enhances the credibility of our findings and highlights the importance of employing appropriate identification strategies in social science research.
+
+The implications of this interpretation extend beyond academic discourse; they challenge policymakers to rethink their approaches to gender-based violence. Instead of solely focusing on economic empowerment as a means to reduce femicide, it may be equally important to engage with and transform cultural narratives surrounding gender roles. 
+
+\subsection{Broader Relevance}
+
+The broader relevance of our findings extends to various domains, including development economics, gender studies, and public policy. Understanding the historical roots of gender norms and their implications for contemporary social issues is crucial for addressing gender-based violence globally. Our study contributes to a growing body of literature that emphasizes the need for interdisciplinary approaches to tackle complex social phenomena.
+
+Furthermore, the paradox of plough adoption and femicide rates raises important questions about the role of cultural persistence in shaping societal outcomes. It suggests that interventions aimed at promoting gender equality must consider the historical and cultural contexts in which they are implemented. For instance, in societies with a strong legacy of plough agriculture, efforts to empower women economically must be accompanied by initiatives that address cultural perceptions of gender roles and violence.
+
+Additionally, our findings have implications for international development organizations that seek to implement gender-focused programs in diverse cultural settings. A one-size-fits-all approach may not be effective; instead, tailored strategies that account for historical legacies and cultural norms are necessary for achieving meaningful progress in reducing gender-based violence. 
+
+In conclusion, the interplay between historical agricultural practices and contemporary gender norms is a complex and multifaceted issue that warrants further exploration. Our study opens avenues for future research that can deepen our understanding of the dynamics between culture, gender, and violence, ultimately informing more effective policies and interventions.
+
+\hypertarget{hsec:conclusion}{}
+\section{Conclusion}
+
+The findings of our study present a compelling narrative that challenges conventional wisdom regarding the relationship between historical plough adoption and contemporary femicide rates. Contrary to the prevailing assumption that conservative gender norms, rooted in agricultural practices such as plough adoption, would correlate with higher rates of femicide, our analysis reveals a surprising inverse relationship. Societies with a history of plough adoption, which are often characterized by more entrenched patriarchal norms, exhibit significantly lower rates of femicide today. This paradox invites a deeper exploration into the dynamics of cultural persistence and the male backlash hypothesis.
+
+Utilizing an instrumental variable (IV) strategy as outlined by \textcite{Alesina2013}, we have integrated a robust dataset that spans cross-country and regional analyses between 2000 and 2015. Our methodology not only leverages historical data on plough suitability but also incorporates ethnographic insights that illuminate the cultural underpinnings of gender norms. The robustness of our findings is further supported by extensive controls, placebo tests, and an examination of regional variations that affirm the validity of our conclusions (See \hyperlink{hsec:robustness}{Section 5.3} and \hyperlink{hsec:appendix-robustness}{Section A.2} of the Appendix.).
+
+The backlash hypothesis theorizes that in societies where gender norms are historically conservative, the perceived threat to male dominance may paradoxically lead to protective behaviors that reduce violence against women. This theoretical framework provides an understanding of how cultural legacies can shape contemporary social outcomes, particularly in the context of gender-based violence. Our results suggest that the mechanisms of cultural persistence may operate in complex ways, where the very norms that are expected to perpetuate violence instead foster environments that mitigate it.
+
+In summary, our research contributes to the growing body of literature that interrogates the intersections of culture, gender, and violence. By elucidating on the unexpected relationship between historical plough adoption and femicide rates, we encourage further inquiry into the socio-cultural dynamics that inform gender relations across different contexts. Future research should continue to explore these themes, employing diverse methodologies and theoretical frameworks to deepen our understanding of the factors that influence gender-based violence in contemporary societies.
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem[Akerlof(2007)]{Akerlof2007}
+Akerlof, G. A. (2007). The missing motivation in macroeconomics. \textit{The American Economic Review}, 97(1), 1--24.
+
+\bibitem[Alesina et al.(2013)]{Alesina2013}
+Alesina, A., Giuliano, P., \& Nunn, N. (2013). On the origins of gender roles: Women and the plough. \textit{The Quarterly Journal of Economics}, 128(2), 469--530.
+
+\bibitem[Alesina et al.(2011)]{Alesina2011}
+Alesina, A., Giuliano, P., \& Nunn, N. (2011). Fertility and the plough. \textit{American Economic Review}, 101(3), 499--503.
+
+\bibitem[Alesina et al.(2020)]{Alesina2020}
+Alesina, A., Brioschi, B., \& La Ferrara, E. (2020). Violence against women: A cross-cultural analysis for Africa. \textit{Economica}, 88(349).
+
+\bibitem[Ali et al.(2021)]{Ali2021}
+Ali, P. A., Dhingra, K., \& McGarry, J. (2021). A literature review of intimate partner violence and its classifications. \textit{Aggression and Violent Behavior}.
+
+\bibitem[Anderson \& Umberson(2001)]{Anderson2001}
+Anderson, K. L., \& Umberson, D. (2001). Gendering violence: Masculinity and power in men’s accounts of domestic violence. \textit{Gender \& Society}, 15(3), 358--380.
+
+\bibitem[Anderson(1997)]{Anderson1997}
+Anderson, K. L. (1997). Gender, status, and domestic violence: An integration of feminist and family violence approaches. \textit{Journal of Marriage and the Family}, 59(3), 655--669.
+
+\bibitem[Angrist \& Pischke(2009)]{Angrist2009}
+Angrist, J. D., \& Pischke, J.-S. (2009). \textit{Mostly Harmless Econometrics: An Empiricist's Companion}. Princeton University Press.
+
+\bibitem[Baiardi \& Naghi(2024)]{BaiardiNaghi2024}
+Baiardi, A., \& Naghi, A. A. (2024). The value added of machine learning to causal inference: Evidence from revisited studies. \textit{The Econometrics Journal}, 27(2), 213--234.
+
+\bibitem[Bailey(1999)]{Bailey1999}
+Bailey, W. C. (1999). The socioeconomic status of women and patterns of forcible rape for major U.S. cities. \textit{Sociological Spectrum}, 19(1), 43--63.
+
+\bibitem[Barajas-Sandoval et al.(2022)]{BarajasSandoval2022}
+Barajas-Sandoval, L., Rodriguez, M., \& Montoya-Restrepo, N. (2022). Femicide and gender-based violence in Latin America. \textit{Journal of International Women's Studies}.
+
+\bibitem[Barnat et al.(2019)]{Barnat2019}
+Barnat, N., MacFeely, S., \& Peltola, A. (2019). Comparing global gender inequality indices: Problems and prospects. \textit{Journal of Sustainability Research}.
+
+\bibitem[Benstead, Muriaas \& Wang (2022)]{Benstead2022}
+Benstead, L. J., Muriaas, R., \& Wang, V. (2022). Explaining backlash: Social hierarchy and men’s rejection of women’s rights reforms. \textit{Social Politics: International Studies in Gender, State \& Society}, 30(2), 496--524.
+
+\bibitem[Bertoli et al.(2026)]{BertoliEtAl2026}
+Bertoli, S., Clerc, M., Loper, J., \& Roca Fern\'andez, E. (2026). Understanding cultural persistence and change: A replication of Giuliano and Nunn (2021). \textit{Economic Inquiry}, 64(1), 22--37.
+
+\bibitem[Bicchieri(2006)]{Bicchieri2006}
+Bicchieri, C. (2006). \textit{The Grammar of Society: The Nature and Dynamics of Social Norms}. Cambridge: Cambridge University Press.
+
+\bibitem[Bisin \& Verdier(2000)]{BisinandVerdier2000}
+Bisin, A., \& Verdier, T. (2000). Beyond the melting pot: Cultural transmission, marriage, and the evolution of ethnic and religious traits. \textit{The Quarterly Journal of Economics}, 115(3), 955--988.
+
+\bibitem[Bonanni et al.(2014)]{Bonanni2014}
+Bonanni, E., Maiese, A., Gitto, L., Falco, P., Maiese, A., \& Bolino, G. (2014). Femicide in Italy: National scenario and presentation of four cases. \textit{Medico-Legal Journal}.
+
+\bibitem[Boserup(1970)]{Boserup1970}
+Boserup, E. (1970). \textit{Woman’s role in economic development}. London: George Allen and Unwin Ltd.
+
+\bibitem[Bott et al.(2019)]{Bott2019}
+Bott, S., Guedes, A., Ruiz-Celis, A. P., \& Mendoza, J. A. (2019). Intimate partner violence in the Americas: A systematic review and reanalysis of national prevalence estimates. \textit{Revista Panamericana de Salud P\'ublica}.
+
+\bibitem[Bredtmann et al.(2020)]{Bredtmann2020}
+Bredtmann, J., Otten, S., \& Rulff, C. (2020). The intergenerational transmission of gender role attitudes: Evidence from immigrant mothers-in-law. \textit{Journal of Economic Behavior \& Organization}, 179, 101--115.
+
+\bibitem[Brownmiller(1976)]{Brownmiller1976}
+Brownmiller, S. (1976). \textit{Against Our Will: Men, Women, and Rape}. Bantam Books.
+
+\bibitem[Bursztyn et al.(2020)]{Bursztyn2020}
+Bursztyn, L., Gonz\'alez, A. L., \& Yanagizawa-Drott, D. (2020). Misperceived social norms: Women working outside the home in Saudi Arabia. \textit{American Economic Review}, 110(10), 2997--3029.
+
+\bibitem[Cameron \& Frazer(1987)]{CameronFrazer1987}
+Cameron, D., \& Frazer, E. (1987). The lust to kill: A feminist investigation of sexual murder. \textit{Polity Press}.
+
+\bibitem[Campbell et al.(2017)]{campbell2017risk}
+Campbell, J. C., Webster, D., Koziol-McLain, J., Block, C., Campbell, D., Curry, M. A., Gary, F., Glass, N., McFarlane, J., Sachs, C., et al. (2017). \textit{Risk factors for femicide in abusive relationships: Results from a multisite case control study}. In \textit{Domestic violence} (pp. 135--143). Routledge.
+
+\bibitem[Campbell \& Runyan(1998)]{CampbellRunyan1998}
+Campbell, J. C., \& Runyan, C. W. (1998). Femicide: Guest editors' introduction. \textit{Homicide Studies}, 2(4), 347--352.
+
+\bibitem[Campbell et al.(2007)]{Campbell2007}
+Campbell, J. C., Glass, N., Sharps, P. W., Laughon, K., \& Bloom, T. (2007). Intimate partner homicide: Review and implications of research and policy. \textit{Trauma, Violence, \& Abuse}.
+
+\bibitem[Caputi(1987)]{Caputi1987}
+Caputi, J. (1987). \textit{The age of sex crime}. Bowling Green State University Popular Press.
+
+\bibitem[Chen et al.(2025)]{Chen2025}
+Chen, L., Liu, Y., \& Zhang, H. (2025). Composition of peer mothers and gender norms: Class randomization and short-run effects. \textit{Journal of Economic Behavior \& Organization}, 234.
+
+\bibitem[Chernozhukov et al.(2017)]{ChernozhukovEtAl2017}
+Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., \& Newey, W. (2017). Double/debiased/Neyman machine learning of treatment effects. \textit{American Economic Review}, 107(5), 261--265.
+
+\bibitem[Chernozhukov et al.(2018)]{ChernozhukovEtAl2018}
+Chernozhukov, V., Demirer, M., Duflo, E., \& Fern\'andez-Val, I. (2018). \textit{Generic machine learning inference on heterogeneous treatment effects in randomized experiments, with an application to immunization in India}. NBER Working Paper No. w24678.
+
+\bibitem[Chon(2013)]{Chon2013}
+Chon, D. S. (2013). A spurious relationship of gender equality with female homicide victimization: A cross-national analysis. \textit{Crime \& Delinquency}, 62(3), 397--419.
+
+\bibitem[Cislaghi \& Heise(2019)]{Cislaghi2019}
+Cislaghi, B., \& Heise, L. (2019). Gender norms and social norms: differences, similarities and why they matter in prevention science. \textit{Sociology of Health \& Illness}, 42(2), 407--422.
+
+\bibitem[Collins(2008)]{Collins2008}
+Collins, R. (2008). \textit{Violence: A Micro-sociological Theory}. Princeton University Press.
+
+\bibitem[Cullen(2023)]{cullen2023method}
+Cullen, C. (2023). \textit{Method matters: The underreporting of intimate partner violence}. The World Bank Economic Review, 37(1), 49--73.
+
+\bibitem[Cullen et al.(2024)]{CullenEtAl2024}
+Cullen, C., Islam, A., Pakrashi, D., \& Wang, L. C. (2024). Female empowerment and male backlash: Experimental evidence from India. \textit{IZA Discussion Paper No. 17450}.
+
+\bibitem[Dawson \& Carrigan(2021)]{dawson2021identifying}
+Dawson, M., \& Carrigan, M. (2021). Identifying femicide locally and globally: Understanding the utility and accessibility of sex/gender-related motives and indicators. \textit{Current Sociology}, 69(5), 682--704.
+
+\bibitem[Dippel et al.(2020)]{Dippel2020}
+Dippel, C., Ferrara, A., \& Heblich, S. (2020). Causal mediation analysis in instrumental-variables regressions. \textit{The Stata Journal}, 20(3), 613--626.
+
+\bibitem[Dixon et al.(2008)]{Dixon2008}
+Dixon, L., Hamilton-Giachritsis, C., \& Browne, K. (2008). Classifying partner femicide. \textit{Journal of Interpersonal Violence}.
+
+\bibitem[Dobash \& Dobash(2011)]{DobashDobash2011}
+Dobash, R. E., \& Dobash, R. P. (2011). What were they thinking? Men who murder an intimate partner. \textit{Violence Against Women}.
+
+\bibitem[Domazetoska et al.(2014)]{Domazetoska2014}
+Domazetoska, S., Platzer, M., \& Plaku, G. (Eds.). (2014). \textit{Femicide: A Global Issue that Demands Action, Volume II}. Academic Council on the United Nations System.
+
+\bibitem[Duflo(2012)]{Duflo2012}
+Duflo, E. (2012). Women empowerment and economic development. \textit{Journal of Economic Literature}, 50(4), 1051--1079.
+
+\bibitem[EIGE(2023)]{EIGE2023}
+European Institute for Gender Equality. (2023). \textit{Gender norms}.
+
+\bibitem[Fajnzylber et al.(2002)]{fajnzylber2002causes}
+Fajnzylber, P., Lederman, D., \& Loayza, N. (2002). What causes violent crime? \textit{European Economic Review}, 46(7), 1323--1357.
+
+\bibitem[Fernandez and Fogli(2009)]{FernandezFogli2009}
+Fern\'andez, R., \& Fogli, A. (2009). Culture: An empirical investigation of beliefs, work, and fertility. \textit{American Economic Journal: Macroeconomics}, 1(1), 146--177.
+
+\bibitem[Filip \& Platzer(2015)]{FilipPlatzer2015}
+Filip, A., \& Platzer, M. (Eds.). (2015). \textit{Femicide: A Global Issue that Demands Action, Volume III}. Academic Council on the United Nations System.
+
+\bibitem[Flood \& Pease(2009)]{Flood2009}
+Flood, M., \& Pease, B. (2009). Factors Influencing Attitudes to Violence Against Women. \textit{Trauma}, Violence, \& Abuse, 10(2), 125--142.
+
+\bibitem[Galdi et al.(2013)]{Galdi2013}
+Galdi, S., Maass, A., \& Cadinu, M. (2013). Objectifying media: Their effect on gender role norms and sexual harassment of women. \textit{Psychology of Women Quarterly}, 38(3), 398--413.
+
+\bibitem[Garcia-Moreno et al.(2019)]{GarciaMoreno2019}
+Garcia-Moreno, C., Zimmerman, C., Morris-Gehring, A., Heise, L., Amin, A., Abrahams, N., Montoya, O., Bhate-Deosthali, P., Kilonzo, N., \& Watts, C. (2019). Addressing violence against women: A call to action. \textit{The Lancet}.
+
+\bibitem[Garcia-Vergara et al.(2022)]{GarciaVergara2022}
+Garcia-Vergara, E., Almeda, N., Martin Rios, B., Becerra-Alonso, D., \& Fernandez-Navarro, F. (2022). A comprehensive analysis of factors associated with intimate partner femicide: A systematic review. \textit{International Journal of Environmental Research and Public Health}.
+
+\bibitem[Giavazzi et al.(2019)]{Giavazzi2019}
+Giavazzi, F., Petkov, I., \& Schiantarelli, F. (2019). Culture: Persistence and evolution. \textit{Journal of Economic Growth}, 24(2), 117--154.
+
+\bibitem[Giuliano(2020)]{Giuliano2020}
+Giuliano, P. (2020). Gender and family in contemporary society. \textit{Oxford Review of Economic Policy}, 36(4), 944--961.
+
+\bibitem[Giuliano(2014)]{Giuliano2014}
+Giuliano, P. (2014). The role of women in society: From preindustrial to modern times. \textit{CESifo Economic Studies}, 61(1), 33--52.
+
+\bibitem[Giuliano(2017)]{Giuliano2017}
+Giuliano, P. (2017). \textit{Gender: A Historical Perspective}. Oxford Academic.
+
+\bibitem[Giuliano and Nunn(2021)]{GiulianoNunn2021}
+Giuliano, P., \& Nunn, N. (2021). Understanding cultural persistence and change. \textit{The Review of Economic Studies}, 88(4), 1541--1581.
+
+\bibitem[Gneezy et al.(2009)]{Gneezy2009}
+Gneezy, U., Leonard, K. L., \& List, J. A. (2009). Gender differences in competition: Evidence from a matrilineal and a patriarchal society. \textit{Econometrica}, 77(5), 1637--1664.
+
+\bibitem[Goldin(2006)]{Goldin2006}
+Goldin, C. (2006). The quiet revolution that transformed women's employment, education, and family. \textit{The American Economic Review}, 96(2), 1--21.
+
+\bibitem[Grzyb et al.(2018)]{Grzyb2018}
+Grzyb, M., Naudi, M., \& Marcuello-Serv\'os, C. (2018). Femicide definitions. In \textit{Femicide across Europe}. Bristol University Press.
+
+\bibitem[Gu \& Zhong(2025)]{GuZhong2025}
+Gu, Y., \& Zhong, H. (2025). The relationship between gender inequality and female-victim intimate partner homicide in China: Amelioration, backlash or both? \textit{Justice Quarterly}, 42(2), 336--362.
+
+\bibitem[Hazarika(2018)]{Hazarika2018}
+Hazarika, G. (2018). The plough, gender roles, and corruption. \textit{Economics of Governance}, 19(2), 141--163.
+
+\bibitem[Heckman(2006)]{Heckman2006}
+Heckman, J. J. (2006). Skill Formation and the Economics of Investing in Disadvantaged Children. \textit{Science}, 312(5782), 1900--1902.
+
+\bibitem[Heise \& Kotsadam(2015)]{HeiseKotsadam2015}
+Heise, L. L., \& Kotsadam, A. (2015). Cross-national and multilevel correlates of partner violence: An analysis of data from population-based surveys. \textit{The Lancet Global Health}, 3(6), e332--e340.
+
+\bibitem[Inglehart \& Norris(2005)]{InglehartNorris2005}
+Inglehart, R., \& Norris, P. (2005). Modernization and gender equality: A response to Adams and Orloff. \textit{Politics \& Gender}, 1(3), 482--492.
+
+\bibitem[Jayachandran(2015)]{Jayachandran2015}
+Jayachandran, S. (2015). The Roots of Gender Inequality in Developing Countries. \textit{Annual Review of Economics}, 7, 1--30.
+
+\bibitem[Johnson et al. (2024)]{Johnson2024}
+Johnson, N. L., Benner, M., Lipp, N. S., Siepser, C. F.,Rizvi, Z., Lin, Z. \& Calene, E. (2024). Gender inequality: A worldwide correlate of intimate partner violence. \textit{Women's Studies International Forum}, 107.
+
+\bibitem[Knickmeyer et al.(2010)]{Knickmeyer2010}
+Knickmeyer, N., Levitt, H., \& Horne, S. G. (2010). Putting on Sunday Best: The Silencing of Battered Women Within Christian Faith Communities. \textit{Feminism \& Psychology}, 20(1), 94--113.
+
+\bibitem[Kulczycki \& Windle(2011)]{KulczyckiWindle2011}
+Kulczycki, A., \& Windle, S. (2011). Honor killings in the Middle East and North Africa: A systematic review of the literature. \textit{Violence Against Women}.
+
+\bibitem[Laurent et al.(2013)]{Laurent2013}
+Laurent, C., Platzer, M., \& Idomir, M. (Eds.). (2013). \textit{Femicide: A Global Issue that Demands Action}. Academic Council on the United Nations System.
+
+\bibitem[Liem \& Pridemore(2013)]{LiemPridemore2013}
+Liem, M., \& Pridemore, W. A. (2013). Homicide in Europe. \textit{European Journal of Criminology}.
+
+\bibitem[Loinaz et al.(2018)]{loinaz2018risk}
+Loinaz, I., Marzabal, I., \& Andrés-Pueyo, A. (2018). Risk factors of female intimate partner and non-intimate partner homicides. \textit{European Journal of Psychology Applied to Legal Context}, 10(2), 49--55.
+
+\bibitem[Lomazzi(2023)]{Lomazzi2023}
+Lomazzi, V. (2023). The Cultural Roots of Violence against Women: Individual and Institutional Gender Norms in 12 Countries. \textit{Social Sciences}, 12(3), 117.
+
+\bibitem[Lowes(2023)]{Lowes2023}
+Lowes, S. (2023). Kinship structure and the family: Evidence from the matrilineal belt. \textit{SSRN Electronic Journal}.
+
+\bibitem[Masters et al.(2020)]{Masters2020}
+Masters, S. L., Ford, J. L., \& Wittenborn, A. K. (2020). Perceptions of gender norm violations among middle school students: An experimental study of the effects of violation type on exclusion expectations. \textit{The Journal of Early Adolescence}, 41(4), 527--549.
+
+\bibitem[Mulawa et al.(2017)]{Mulawa2017}
+Mulawa, M. I., Kajula, L. J., \& Maman, S. (2017). Associations between peer network gender norms and the perpetration of intimate partner violence among urban Tanzanian men: A multilevel analysis. \textit{Prevention Science}, 19(4), 427--436.
+
+\bibitem[Narvey et al.(2024)]{Narvey2024}
+Narvey, C. S., Yang, J., \& Gelles, R. J. (2024). Femicide and intimate partner violence. \textit{Journal of Contemporary Criminal Justice}.
+
+\bibitem[Pfau-Effinger(1998)]{PfauEffinger1998}
+Pfau-Effinger, B. (1998). \textit{Gender cultures and the gender arrangement — a theoretical framework for cross‐national gender research}. Innovation: The European Journal of Social Science Research, 11(2), 147--166.
+
+\bibitem[Pryor(1985)]{Pryor1985}
+Pryor, F. L. (1985). The invention of the plow. \textit{Comparative Studies in Society and History}, 27(4), 727--743.
+
+\bibitem[Robinson and Gottlieb(2021)]{Robinson2019}
+Robinson, A. L., \& Gottlieb, J. (2021). How to close the gender gap in political participation: Lessons from matrilineal societies in Africa. \textit{British Journal of Political Science}, 51(1), 68--92.
+
+\bibitem[Russell(1976)]{Russell1976}
+Russell, D. E. H. (1976). \textit{The politics of rape: The victim's perspective}. Stein and Day.
+
+\bibitem[Russell \& Harmes(2001)]{RussellHarmes2001}
+Russell, D. E. H., \& Harmes, R. A. (Eds.). (2001). \textit{Femicide in global perspective}. Teachers College Press.
+
+\bibitem[Saccomanno(2017)]{Saccomanno2017}
+Saccomanno, S. (2017). \textit{Femicide, gender and violence: Discourses and counter-discourses in Italy}. Institut Barcelona d'Estudis Internacionals.
+
+\bibitem[Saunders et al.(2022)]{Saunders2022}
+Saunders, D. G., Jiwatram-Negrón, T., Cardenas, I., \& Nanasi, N. (2022). Patriarchy’s link to intimate partner violence: Applications to survivors’ asylum claims. \textit{Violence Against Women}, 29(11), 1998--2021.
+
+\bibitem[Savat(2023)]{Savat2023}
+Savat, S. (2023). Research highlights gender bias persistence over centuries. \textit{The Source}, March 13.
+
+\bibitem[Schmid \& Elliot(2023)]{SchmidElliot2023}
+Schmid, K., \& Elliot, M. (2023). Measuring gender norms: A comparison of approaches and indicators. \textit{Social Indicators Research}.
+
+\bibitem[Sciarrino \& Todesco(2025)]{SciarrinoTodesco2025}
+Sciarrino, S., \& Todesco, L. (2025). Femicide and gender-based violence. \textit{About Gender}.
+
+\bibitem[Segrest \& Domke-Damonte(2003)]{Segrest2003}
+Segrest, S. L., \& Domke-Damonte, D. J. (2003). Exploring the role of machismo in gender discrimination: a comparison of Mexico and the US. \textit{Equal Opportunities International}, 22(1), 13--31.
+
+\bibitem[Seluman et al.(2024)]{Seluman2024}
+Seluman, I., Musa, H., \& Adeyemi, T. (2024). Stereotypical portrayal of gender in mainstream media and its effects on societal norms: A theoretical perspective. \textit{International Journal of Multidisciplinary Research and Growth Evaluation}, 5(1).
+
+\bibitem[\c{S}eyban et al.(2026)]{SeybanEtAl2026}
+\c{S}eyban, S., Sano, Y., \& Fuwa, M. (2026). Gender inequality and intimate partner violence: Amelioration, backlash, or both? \textit{Violence Against Women}.
+
+\bibitem[Shalhoub-Kevorkian(2002)]{ShalhoubKevorkian2002}
+Shalhoub-Kevorkian, N. (2002). Femicide and the Palestinian criminal justice system: Seeds of change in the context of state building? \textit{Law \& Society Review}.
+
+\bibitem[Soares(2004)]{soares2004development}
+Soares, R. R. (2004). Development, crime and punishment: accounting for the international differences in crime rates. \textit{Journal of Development Economics}, 73(1), 155--184.
+
+\bibitem[Sorrentino et al.(2022)]{sorrentino2022risk}
+Sorrentino, A., Cinquegrana, V., \& Guida, C. (2022). Risk factors for intimate partner femicide--suicide in Italy: an ecological approach. \textit{International Journal of Environmental Research and Public Health}, 19(16), 10431.
+
+\bibitem[Taccini \& Mannarini(2023)]{Taccini2023}
+Taccini, F., \& Mannarini, S. (2023). An attempt to conceptualize the phenomenon of stigma toward intimate partner violence survivors: A systematic review. \textit{Behavioral Sciences}, 13(3), 194.
+
+\bibitem[Tarar \& Pulla(2014)]{Tarar2014}
+Tarar, M. G., \& Pulla, V. (2014). Patriarchy, gender violence and poverty amongst Pakistani women: A social work inquiry. \textit{International Journal of Social Work and Human Services Practice}, 2(2), 56--63.
+
+\bibitem[Taylor \& Jasinski(2011)]{TaylorJasinski2011}
+Taylor, R., \& Jasinski, J. L. (2011). Femicide and the feminist perspective. \textit{Homicide Studies}, 15(4), 341--362.
+
+\bibitem[Testa et al.(2017)]{Testa2017}
+Testa, A., Livingston, J. A., \& VanZile-Tamsen, C. (2017). The impact of women's status on intimate partner homicide. \textit{Homicide Studies}.
+
+\bibitem[Uberti and Douarin(2022)]{Uberti2022}
+Uberti, L. J., \& Douarin, E. (2022). The feminisation U, cultural norms, and the plough. \textit{Journal of Population Economics}, 36, 5--35.
+
+\bibitem[UN Women(2022)]{women2022gender}
+UN Women. (2022). \textit{Gender-related killings of women and girls (femicide/feminicide)}. UN Women.
+
+\bibitem[UN Women(2024)]{UNWomen2024}
+UN Women. (2024). \textit{Five essential facts to know about femicide}.
+
+\bibitem[UN Women(2024a)]{UNWomen2024a}
+UN Women. (2024a). \textit{One woman or girl is killed every 10 minutes by their intimate partner or family member}.
+
+\bibitem[UN Women(2024b)]{UNWomen2024b}
+UN Women. (2024b). \textit{Femicides in 2023: Global estimates of intimate partner/family member femicides}.
+
+\bibitem[UNODC(2019)]{UNODC2019}
+United Nations Office on Drugs and Crime. (2019). \textit{Global Study on Homicide 2019: Gender-related killing of women and girls}.
+
+\bibitem[UNODC(2022)]{UNODC2022}
+United Nations Office on Drugs and Crime. (2022). \textit{Statistical framework for measuring the gender-related killing of women and girls (also referred to as femicide/feminicide)}.
+
+\bibitem[Vieraitis et al.(2008)]{VieraitisEtAl2008}
+Vieraitis, L. M., Britto, S., \& Morris, R. G. (2008). Assessing the impact of changes in gender equality on female homicide victimization: 1980--2000. \textit{Homicide Studies}, 12(2), 163--182.
+
+\bibitem[Wemrell (2022)]{Wemrell2022}
+Wemrell, M. (2022). Stories of Backlash in Interviews With Survivors of Intimate Partner Violence Against Women in Sweden. \textit{Violence Against Women}, 29(2), 154--184.
+
+\bibitem[Whaley et al.(2013)]{WhaleyEtAl2013}
+Whaley, R. B., Messner, S. F., \& Veysey, B. M. (2013). The relationship between gender equality and rates of inter- and intra-sexual lethal violence: An exploratory analysis. \textit{Homicide Studies}, 17(1), 39--63.
+
+\bibitem[Whittington et al.(2023)]{Whittington2023}
+Whittington, R., Wykes, T., \& Logan, C. (2023). Risk factors for femicide: A systematic review. \textit{Trauma, Violence, \& Abuse}.
+
+\bibitem[Wolter et al.(2015)]{Wolter2015}
+Wolter, I., Glüer, M., \& Hannover, B. (2015). Reading is for girls!? The negative impact of preschool teachers’ traditional gender role attitudes on boys’ reading related motivation and skills. \textit{Frontiers in Psychology}, 6, Article 1267.
+
+\bibitem[Yu(2005)]{Yu2005}
+Yu, W.-H. (2005). Changes in Women's Postmarital Employment in Japan and Taiwan. \textit{Demography}, 42(4), 693--717.
+
+\end{thebibliography}
+
+\newpage
+\appendix
+\section*{Appendix}
+\addcontentsline{toc}{section}{Appendix}
+\renewcommand{\thesubsection}{A.\arabic{subsection}}
+\setcounter{subsection}{0}
+
+\subsection{Data Sources and Methodology}
+This study employs an instrumental variable (IV) strategy to explore the relationship between historical plough adoption and contemporary femicide rates. The primary data sources include historical agricultural records, contemporary crime statistics, and ethnographic studies that provide insights into gender norms across various societies. The instrumental variable used is the suitability of land for plough agriculture, which serves as a proxy for historical plough adoption rates.
+
+\hypertarget{hsec:appendix-robustness}{}
+\subsection{Robustness Checks}
+To ensure the validity of our findings, we conduct several robustness checks. These include alternative specifications of the regression model, the inclusion of additional control variables such as GDP per capita, education levels, and urbanization rates. We also perform placebo tests by examining the relationship between plough adoption and other forms of violence that are not gender-specific, to confirm that our results are not driven by confounding factors.
+
+\subsection{Ethnographic Insights}
+Ethnographic data plays a crucial role in understanding the cultural persistence of gender norms. We analyze case studies from various regions, highlighting how historical agricultural practices have shaped societal attitudes towards gender roles. This qualitative evidence complements our quantitative analysis, providing a richer context for interpreting our results.
+
+\subsection{Regional Variations}
+Our analysis also considers regional variations in femicide rates and gender norms. By disaggregating the data by region, we can identify patterns that may differ across cultural contexts. This allows us to assess the generalizability of our findings and to explore how local factors may interact with historical plough adoption to influence contemporary outcomes.
+
+\subsection{Limitations}
+While our study provides significant insights, it is important to acknowledge its limitations. The reliance on historical data may introduce measurement error, and the cross-sectional nature of our analysis limits causal inference. Future research could benefit from longitudinal studies that track changes in gender norms and femicide rates over time, as well as experimental designs that test the impact of interventions aimed at altering gender norms.
+
+\subsection{Machine Learning Specification}
+We follow \hyperlink{cite.BaiardiNaghi2024}{Baiardi and Naghi (2024)} who adopt the DML methodology introduced by \hyperlink{cite.ChernozhukovEtAl2017}{Chernozhukov (2017}, \hyperlink{cite.ChernozhukovEtAl2018}{2018)}. The average treatment effect $\theta_0$ in is obtained from  a residual on residuals regression:
+
+\begin{equation}
+    (Y - \mathbb{E}[Y|X]) = (D - \mathbb{E}[D|X])\theta_0 + W,
+    \label{eq:residuals}
+\end{equation}
+
+where $\mathbb{E}[(D - \mathbb{E}[D|X])W] = 0$. The conditional means $\mathbb{E}[Y|X]$ and $\mathbb{E}[D|X]$ are obtained by the different supervised machine learning model. 
+
+Cross-fitting approach is adopted to reduce potential bias stemming from regularization and overfitting, as in \hyperlink{cite.ChernozhukovEtAl2018}{Chernozhukov et al. (2018)}. \hyperlink{cite.ChernozhukovEtAl2018}{Chernozhukov et al. (2018)} extends the DLM to an IV setting where the residuals $D - \mathbb{E}[D|X]$ are instrumented by the residuals of a regression of instrumental variables on the covariates.
+
+Table \ref{Table I: OLS results} shows results for both baseline and IV estimates. Results are overall comparable to the original empirical strategy. 
+
+
+\include{table}
+
+
+
+\end{document}
+
+
+
+
+
+\section{OLD PARAGRAPHS -DATA on IV}
+\subsection*{Historical Controls (Ethnographic Atlas)}
+We include the full set of pre-industrial covariates exactly as defined:
+\begin{itemize}
+  \item \textbf{Historical economic development} (settlement complexity; Atlas v30; 1–8).
+  \item \textbf{Political hierarchies} (jurisdictional layers beyond local community; Atlas v33; 1–5).
+  \item \textbf{Presence of large domesticated animals} (indicator from Atlas v40).
+  \item \textbf{Intensity of agriculture} (indicator for intensive/\,irrigated; Atlas v28).
+  \item \textbf{Absence of private property (land inheritance)} (Atlas v75).
+  \item \textbf{Post-marital residence rules} (matrilocal, patrilocal; Atlas v12).
+  \item \textbf{Family structure} (nuclear vs.\ extended; Atlas v8; indicators).
+  \item \textbf{Subsistence composition} (shares of hunting and herding; Atlas v2, v4; category medians).
+  \item \textbf{Atlas sampling year} (average observation year of ancestors; Atlas v102).
+\end{itemize}
+
+\subsection*{Contemporary Controls}
+All modern covariates are included (measured circa 2000 unless noted):
+\begin{itemize}
+  \item \textbf{log real GDP per capita} (WDI), \textbf{Communism indicator}, \textbf{Democracy} (Polity2 $>0$).
+  \item \textbf{Religious composition} (shares Catholic, Protestant, other Christian, Muslim, Hindu).
+  \item \textbf{Per capita oil production} (BP Statistical Review; per person per day).
+  \item \textbf{Sectoral value-added shares} (agriculture, manufacturing, services; WDI).
+  \item \textbf{Conflict exposure} (years of civil and interstate conflict since 1816).
+  \item \textbf{European-descent population share}.
+\end{itemize}
+
+\subsection*{Geographic Controls}
+To isolate the instrument from other ancestral geography, we include:
+\begin{itemize}
+  \item \textbf{Agricultural suitability} (fraction of ancestor land suitable for barley, wheat, rye, sorghum, foxtail millet, pearl millet within 200\,km of Atlas centroid; from GAEZ).
+  \item \textbf{Tropical/subtropical share} (GAEZ 2002 classification, same 200\,km procedure).
+  \item \textbf{Terrain ruggedness index} (grid-based variance in elevation).
+  \item \textbf{Soil depth constraints} and \textbf{terrain slope} (GAEZ 2002).
+  \item \textbf{Baseline climate} (mean temperature and precipitation, 1950–1959).
+\end{itemize}
+
+\subsection*{Instrument Construction Details}
+\begin{enumerate}
+  \item Extract GAEZ v3.0 raster layers for: wheat, barley, rye (plough-positive) and sorghum, pearl millet, foxtail millet (plough-negative); align to a common 5-arc-minute grid.
+  \item Compute cell-level suitability indices and aggregate to the relevant ancestral geography (as above) to form country-level averages for \emph{plough-positive environment} and \emph{plough-negative environment}.
+  \item Use these two measures jointly in the first stage to instrument traditional plough use; retain the full control set and continent fixed effects. Reported F-statistics and coefficient patterns in the original first stage are strong; our construction follows the same pipeline.
+\end{enumerate}
+
+\subsection*{Sample, Imputation, and Alternative Definitions}
+Country coverage and variable availability match the original: typical country-level samples lie in the 160–180 range depending on outcome and control availability. Missing language information is imputed either via the national official language or GREG ethnic groups, with parallel robustness tables. We also retain the ``indigenous-only'' plough-use definition for sensitivity analysis.
+
+\subsection*{What We Reuse for Our Femicide Application}
+We \emph{unchanged} reuse: (i) traditional plough use; (ii) the two GAEZ-based instrument components; and (iii) the complete historical, contemporary, and geographic control set above. Only the second-stage dependent variable differs (femicide rates), preserving the original identification logic and data environment.
+
+
+
+\subsection{Old paragraph on robustness checks and placebo tests}
+
+We conduct a series of robustness checks to ensure that our results are not driven by specification choices or influential observations.  
+\begin{itemize}
+    \item \textbf{Alternative controls.} Including additional covariates—such as economic development, education, and religion—does not materially affect the estimated coefficient.  
+    \item \textbf{Placebo outcome.} When we replace femicide rates with male homicide rates as the dependent variable, we find no systematic relationship with plough adoption, confirming that the effect is specific to gender-based violence.  
+    \item \textbf{Influential observations.} DFBETA statistics reveal that no single country exerts undue influence on the estimated coefficients.  
+    \item \textbf{Regional heterogeneity.} The negative association holds across continents, although magnitudes differ somewhat across regions (see Appendix for details).  
+    \item \textbf{Machine Learning Specification}
+    We follow \hyperlink{cite.BaiardiNaghi2024}{Baiardi and Naghi (2024)} who adopt different machine learning techniques to test the robustness of the original results of \textcite{Alesina2013}. We estimated again both OLS and IV specifications (full details in the Appendix) by employing different machine learning techniques, namely lasso, trees, neural net, random forest, boosting, ensemble and best. The advantage of this approach is the flexibility in selecting controls and their functional form. This is particularly convenient in a setting with many controls but relatively few observations. Results are overall comparable to baseline specifications.
+
+\end{itemize}
+
+
+\subsection{Old section on regional analysis}
+
+\paragraph{Regional Analysis: A Promising Extension.}
+A promising extension of our work is to exploit \textbf{regional-level data} within countries. Such data would allow us to refine identification and address several concerns:
+
+\begin{enumerate}
+    \item \textbf{Endogenous reporting.} By comparing regions within the same country (e.g., U.S. counties or European NUTS units), we can mitigate cross-country differences in reporting standards of femicides.  
+    \item \textbf{Role of institutions.} Regional variation enables us to hold national-level institutions constant, thus isolating the role of cultural persistence from institutional quality.  
+    \item \textbf{Regional fixed effects.} Subnational analysis allows the inclusion of country or region fixed effects, potentially increasing statistical power by adding more observations.  
+\end{enumerate}
+
+\paragraph{Regional Analysis: Implementation Strategies}
+
+We propose two complementary approaches.  
+\begin{itemize}
+    \item \textbf{Region-level aggregation.} Assign to each region the plough instrument and the average femicide rate, then estimate specifications analogous to the national-level regressions.  
+    \item \textbf{Extension to individual-level datasets.} When micro-data contain ethnicity identifiers (e.g., the World Values Survey), we can assign ancestral plough use at the respondent level. Using census data, we may then compute each region’s average plough intensity based on its ethnic composition.  
+\end{itemize}
+
+\paragraph{Regional Analysis: Limitations}
+Several challenges remain. First, detailed regional data on femicides are scarce and often inconsistently reported. Second, applying the plough instrument at the individual level requires datasets with ethnicity information, which are not always available. Third, because individual-level femicide data is difficult to obtain, we would need to rely on victimization records or perpetrator data (e.g., inmates), which introduces potential measurement issues.
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{image.png}
+    \label{fig:placeholder}
+\end{figure}

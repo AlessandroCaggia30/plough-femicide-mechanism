@@ -1,0 +1,46 @@
+# macOS
+.DS_Store
+._*
+
+# Editor / Claude / IDE
+.claude/
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# R / RStudio
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+*.Rproj.user/
+
+# LaTeX aux
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+
+# Stata aux
+*.smcl
+
+# Large AGN individual-level source data (not used by our analysis; grab
+# from the AGN 2013 AER replication package if needed)
+Replication_Materials copy/data/original_AGN/IPUMS_dataset.dta
+Replication_Materials copy/data/original_AGN/cps_dataset.dta

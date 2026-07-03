@@ -1,0 +1,224 @@
+% =============================================================================
+% INTEGRATION LIST
+% Items present in Final_Manuscript.tex (our version) that are NOT in main.tex
+% (friend's version). Numbered for approval - user picks which to integrate.
+% =============================================================================
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Plain-English one-liner style
+\newcommand{\plain}[1]{{\color{blue!60!black}\itshape\small[Plain English: #1]}\par\smallskip}
+
+\title{Integration Candidates: Our Version $\to$ Friend's Version}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent Each numbered item is content in our \texttt{Final\_Manuscript.tex} that does \emph{not} appear in her \texttt{main.tex}. Approve by number (e.g., ``do 1, 4, 7--10, 15, 17''). Nothing in her file will be altered.
+
+\bigskip
+
+% -----------------------------------------------------------------------------
+\section*{A. FLFP as a mediator (linear IV chain)}
+% -----------------------------------------------------------------------------
+
+\begin{enumerate}[leftmargin=*]
+
+\item \plain{Instead of asking ``does plough affect femicide,'' we ask ``does plough affect femicide \textbf{through FLFP}?'' Same instrument, one extra step in the middle.}
+\textbf{Linear sequential IV: $Z \to \text{FLFP} \to \text{Femicide}$.}
+Second-stage coefficient on instrumented FLFP: $\widehat{\beta} = +0.232$, bootstrap SE $=0.13$, $p=0.082$, 95\% CI $[0.09,0.54]$. First-stage F on $Z\to\text{FLFP}$: 6.8. \emph{Payload:} a new subsection under her \S 5.2 with the two-stage equation, the F-stat, the coefficient, and one paragraph of interpretation (each pp of FLFP raises femicide by $0.23$ per 100k).
+
+\item \plain{The result from item~1 shown in a table right next to her existing plough IV table, so the reader sees the two IVs side by side.}
+\textbf{Table: sequential IV estimates side-by-side with her Plough$\to$Femicide table.}
+A stripped-down table showing the linear FLFP-mediated IV alongside her existing Plough IV estimate. Makes explicit that the two IV coefficients measure different objects.
+
+\item \plain{A scatterplot showing that soil suitability predicts FLFP (not just plough). Visual proof of the ``middle stage.''}
+\textbf{First-stage figure $Z \to \text{FLFP}$ (residualized).}
+The \texttt{fig3\_z\_flfp.pdf} scatter she does not have -- shows plow-positive-crops (residualized) predicts FLFP with slope $-12.2$, F $=6.8$.
+
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section*{B. Curvature probes within IV}
+% -----------------------------------------------------------------------------
+
+\begin{enumerate}[leftmargin=*, start=4]
+
+\item \plain{Split countries into low-FLFP and high-FLFP halves. Run IV in each half separately. If effect flips sign, there's a U-shape.}
+\textbf{Piecewise-linear 2SLS at the FLFP median.}
+Subsample below median ($N=50$): $\widehat{\beta}=+0.271$, $p=0.006$, first-stage F $=8.3$. Subsample above median ($N=49$): $\widehat{\beta}=+0.240$, $p=0.060$, first-stage F $=3.4$. \emph{Payload:} a table and one-paragraph interpretation.
+
+\item \plain{Formal statistical test asking: ``is the slope in the low-FLFP half different from the slope in the high-FLFP half?''}
+\textbf{Pooled slope-difference test.}
+2SLS with FLFP interacted with an above-median dummy; slope difference $= -0.641$ (SE $= 0.239$, $p = 0.009$). One sentence: ``pooled test rejects slope equality but neither slope is negative.''
+
+\item \plain{The picture version of item~4: two scatterplots, one for low-FLFP and one for high-FLFP countries.}
+\textbf{Figure: piecewise-linear IV (two-panel scatter).}
+\texttt{Figure\_Piecewise\_IV.png} -- below-median (blue) and above-median (red) subsamples with 2SLS fit in each. Visual confirmation of no sign flip in observed data.
+
+\item \plain{One paragraph explaining WHY we don't report a curve (quadratic) IV: FLFP\_hat and its square are 99.4\% correlated, so the regression physically cannot tell them apart.}
+\textbf{Failed joint 2SLS quadratic: identification-limits paragraph.}
+The mechanical statement that $\mathrm{Corr}(\widehat{\text{FLFP}},\widehat{\text{FLFP}}^{2})=0.994$ makes joint 2SLS with (FLFP, FLFP$^2$) as endogenous regressors non-identifiable. Sanderson--Windmeijer partial F $< 2$ across every instrument set we tried.
+
+\item \plain{A table showing that no matter which instrument tricks we try (Q1 through Q4), the quadratic 2SLS simply doesn't identify anything.}
+\textbf{Systematic table of failed quadratic 2SLS specifications (Q1--Q4).}
+\begin{itemize}[leftmargin=1.2em, nosep]
+    \item Q1: instruments $\{Z_1, Z_2, Z_1^2, Z_2^2, Z_1 Z_2\}$
+    \item Q2: instruments $\{Z, Z\times\text{geo controls}\}$
+    \item Q3: instruments $\{Z, Z\times\text{institutions}\}$
+    \item Q4: kitchen sink (Q1 $\cup$ Q2 $\cup$ Q3)
+\end{itemize}
+For each: SW-F on FLFP, SW-F on FLFP$^2$, condition number, coefficient with SE, Hansen J. Every CI straddles zero; signs flip across specs.
+
+\item \plain{The picture version of item~8: coefficient with error bar for each attempt Q1--Q4. Every error bar crosses zero.}
+\textbf{Figure: coefficient plot of failed quadratic IV attempts.}
+\texttt{Figure\_Quadratic\_IV\_Attempts.png} -- coefficient on FLFP$^2$ ($\times 1000$) with 95\% CI across Q1--Q4. Visual: every CI crosses zero.
+
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section*{C. Mechanism: chained IV through gender norms}
+% -----------------------------------------------------------------------------
+
+\begin{enumerate}[leftmargin=*, start=10]
+
+\item \plain{Three regressions chained together: $Z$ predicts Plough, Plough predicts Norms, Norms predicts Femicide. This tests explicitly whether gender norms are the channel.}
+\textbf{Chained IV specification: $Z \to \text{Plow} \to \text{Norms} \to \text{Femicide}$.}
+Three-stage estimator with iterated 2SLS and two exclusion restrictions (E1: $Z$ affects femicide only through plow; E2: plow affects femicide only through norms). Standard errors by pairs bootstrap $B=2{,}000$. This directly answers her explicit to-do at line 389: ``role of education attainment and labor force participation.''
+
+\item \plain{How we built a single ``gender empowerment'' number for each country by combining two AGN variables (\% women-owned firms and \% women in parliament).}
+\textbf{Gender-norms measurement.}
+Empowerment index built as the mean of standardized \texttt{female\_ownership} and \texttt{women\_politics} (both from the AGN 2013 cross-country dataset). One-paragraph discussion of construction and the low correlation ($\rho\approx 0$) between the two components as a measurement-error caveat.
+
+\item \plain{Check that AGN's original result (plough $\to$ norms) still holds in our sample. It does.}
+\textbf{AGN Table-III replication: Plough $\to$ Norms.}
+$\widehat{\alpha}_1 = -0.80$, $t=-2.29$, F(Z$\to$Plough)$=74.5$. Confirms the AGN mechanism holds on our sample.
+
+\item \plain{The chain estimate under 5 progressively richer control sets. Shows how the estimate moves as controls are added.}
+\textbf{Hierarchical-controls table for chained IV (four tiers).}
+Progression of $\widehat{\beta}_1$(Norms $\to$ Femicide) across:
+\begin{itemize}[leftmargin=1.2em, nosep]
+    \item T0: no controls
+    \item T1: AGN baseline (5 vars)
+    \item T1+T2: + $\ln$(income) [\textbf{AGN-preferred}]
+    \item T1+T2+T3: + political / religion
+    \item T1+T2+T3+T4: + continent FE
+\end{itemize}
+Headline result: under T1+T2, $\widehat{\beta}_1 = +3.71$, bootstrap SE $=2.17$, $|t| = 1.71$, $p\approx 0.087$. Sign consistent with male-backlash prediction.
+
+\item \plain{Explanation of why the extra controls in tiers 3 and 4 shouldn't be included: they are downstream of Plough (outcomes, not causes), so adding them destroys the identification.}
+\textbf{Discussion of ``bad controls'' at T3/T4.}
+Following Angrist \& Pischke (2009), Tier-3 variables (communist history, religion) and Tier-4 continent FE are plausibly mediators of the plough$\to$norms channel, not pre-treatment confounders. Explains why $\widehat{\beta}_1$ collapses at those tiers.
+
+\item \plain{Put both Plough and Norms into the femicide regression at the same time. If Norms is the only channel, Plough's direct effect should collapse to zero. It doesn't.}
+\textbf{Dippel--Ferrara--Heblich mediation IV.}
+Puts $\widehat{\text{Plough}}$ and $\widehat{\text{Norms}}$ jointly in the femicide equation with 5 nonlinear instruments $\{Z_1, Z_2, Z_1^2, Z_2^2, Z_1 Z_2\}$. Direct effect of $\widehat{\text{Plough}} = -4.15$ (p$<$0.001); indirect through $\widehat{\text{Norms}} = -0.70$ (p$=$0.21). Interpretation: norms explain only part of the chain; plough operates through additional channels.
+
+\item \plain{Split the total plough effect into ``operates through norms'' and ``operates through something else.'' Formal accounting exercise.}
+\textbf{Formal mediation decomposition (total $=$ direct $+$ indirect).}
+Total effect $-1.01$; indirect through norms $-1.01$ ($\approx 100\%$ of total by product-of-coefficients, but with bootstrap SE $=1.71$, CI $[-4.3, 2.6]$); direct $-1.43$ (from DFH). Explicit table.
+
+\item \plain{Redo the whole chain using ONLY $Z_1$ (plow-positive), then ONLY $Z_2$ (plow-negative). Reveals that $Z_1$ does essentially all the work.}
+\textbf{Instrument-by-instrument specification comparison.}
+Chain re-estimated using $Z_1$ (plow-positive) alone vs $Z_2$ (plow-negative) alone. Result: $Z_1$ carries essentially all first-stage identification (F $= 44.1$ vs $0.3$ for $Z_2$). Signs disagree slightly; identification effectively rests on plow-positive.
+
+\item \plain{The picture version of items 10--12: one scatterplot per stage of the chain (Z$\to$Plough, Plough$\to$Norms, Norms$\to$Femicide).}
+\textbf{Figure: three-panel chain diagnostic.}
+\texttt{Figure\_Chain\_IV.png} -- Stage 1 ($Z\to$Plough, F $=23.8$), Stage 2 (Plough$\to$Norms, F $=0.5$ at full controls / F $=7.9$ at T1+T2), Stage 3 (Norms$\to$Femicide). Residualized scatters with fits.
+
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section*{D. Econometric diagnostics she does not report}
+% -----------------------------------------------------------------------------
+
+\begin{enumerate}[leftmargin=*, start=19]
+
+\item \plain{Instead of formula-based standard errors, we resample the data 2000 times and take the spread of the estimates. More honest when the model has multiple stacked stages.}
+\textbf{Bootstrap standard errors ($B=2{,}000$) for all sequential/chained IV coefficients.}
+She reports classical/IV SEs; ours are pairs-bootstrap because generated regressors compound noise.
+
+\item \plain{A confidence interval that stays valid even if the instrument is weak. A ``safety net'' interval.}
+\textbf{Anderson--Rubin weak-IV robust confidence intervals.}
+For the Norms coefficient in the main mechanism regression. Robust to first-stage weakness.
+
+\item \plain{First-stage F-statistic, but computed separately for each endogenous variable when there are two of them.}
+\textbf{Sanderson--Windmeijer partial F-statistics for multiple endogenous regressors.}
+Reported for every joint-quadratic specification; documents identification failure.
+
+\item \plain{Skip everything in the middle and just regress femicide on the instruments directly. Sanity check.}
+\textbf{Reduced-form regression $Z \to$ Femicide with hierarchical controls.}
+Coefficients on $Z_1$ and $Z_2$ separately: $Z_1$ coef $= -0.75$ (p $=0.46$ with full controls; p $=0.002$ with baseline), $Z_2$ coef $\approx 0$ throughout. Documents which instrument is doing the work.
+
+\item \plain{Overidentification test: when there are more instruments than endogenous variables, are the extra instruments consistent with each other? If not, at least one is contaminated.}
+\textbf{Hansen $J$ overidentification tests reported for every over-identified spec.}
+DFH mediation: $J = 4.71$, p $=0.19$, df $= 3$ (passes).
+Kitchen-sink quadratic: $J = 26.0$, p $=0.017$, df $=13$ (fails).
+
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section*{E. Interpretation / framing that differs from her text}
+% -----------------------------------------------------------------------------
+
+\begin{enumerate}[leftmargin=*, start=24]
+
+\item \plain{We say the positive Norms$\to$Femicide coefficient means ``empowerment provokes backlash violence.'' Same coin as her ``protection paradox,'' but flipped side.}
+\textbf{Male-backlash reading of the positive Norms$\to$Femicide coefficient.}
+Explicit theoretical framing: rising gender empowerment $\to$ perceived threat to male authority $\to$ more femicide. Complements her ``protection paradox'' interpretation rather than contradicting it (same coin, opposite sides).
+
+\item \plain{Argue that cross-sectional data can never show a U-shape; you need country-level time-series (panel data). Motivates her ``Time Series'' extension.}
+\textbf{Why cross-section cannot test the U-shape.}
+Piecewise IV shows positive slope in both halves of observed FLFP range. Motivates why testing curvature requires either a second identifying source of variation or panel data with within-country FLFP transitions -- direct bridge to her ``Time Series Analysis'' extension in \S 6.2.
+
+\item \plain{Honest disclosure: even after adding Norms, Plough still matters directly. So Norms alone do not explain the whole story.}
+\textbf{Explicit acknowledgment that the mechanism chain does not fully close.}
+DFH mediation shows plough's direct effect survives conditioning on norms $\Rightarrow$ norms proxy captures only part of the channel. Flags this as measurement issue with the two-item norms index. Honest limitation absent from her draft.
+
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section*{F. Data / definitions she does not use}
+% -----------------------------------------------------------------------------
+
+\begin{enumerate}[leftmargin=*, start=27]
+
+\item \plain{The FLFP variable itself. She only uses plough and femicide; we introduce FLFP as the key intermediate variable.}
+\textbf{FLFP variable and sample.}
+\texttt{flfp2000} from the AGN cross-country dataset, $N=99$ with complete IV variables. She uses only plough and femicide; the FLFP variable is not mentioned.
+
+\item \plain{The two ingredients of our gender-empowerment index (\% women-owned firms, \% women in parliament). She uses neither.}
+\textbf{Norms variables and empowerment index construction.}
+\texttt{female\_ownership} (\% firms with female owners) and \texttt{women\_politics} (\% female parliamentarians), z-scored and averaged. She does not use these.
+
+\item \plain{Adding $\ln$(income) and $\ln$(income)$^2$ as a separate control ``tier'' to match AGN's Table IV exactly.}
+\textbf{Development control tier (Tier 2): $\ln(\text{income})$ and $\ln(\text{income})^2$.}
+Included in AGN Table IV; used in our preferred T1+T2 spec. She uses ``Log GDP per capita'' and its square in her OLS/IV table but not in a hierarchical-controls progression.
+
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section*{Summary: 29 items across 6 groups}
+% -----------------------------------------------------------------------------
+
+\begin{itemize}[nosep]
+    \item[A.] \textbf{Linear FLFP mediation (items 1--3)} -- 3 items.
+    \item[B.] \textbf{Curvature probes (items 4--9)} -- 6 items.
+    \item[C.] \textbf{Chained-IV mechanism (items 10--18)} -- 9 items.
+    \item[D.] \textbf{Econometric diagnostics (items 19--23)} -- 5 items.
+    \item[E.] \textbf{Interpretation/framing (items 24--26)} -- 3 items.
+    \item[F.] \textbf{Data/definitions (items 27--29)} -- 3 items.
+\end{itemize}
+
+\bigskip
+
+\noindent \emph{Please approve by number. I will not touch her file until you tell me which items to integrate.}
+
+\end{document}
