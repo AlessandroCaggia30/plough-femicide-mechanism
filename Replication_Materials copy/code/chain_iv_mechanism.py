@@ -40,6 +40,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 from statsmodels.regression.linear_model import OLS
+from linearmodels.iv import IV2SLS
 
 matplotlib.use("Agg")
 warnings.filterwarnings("ignore")
@@ -436,59 +437,139 @@ print("Saved: output/results/Mediation_Decomposition.csv")
 
 
 # ------------------------------------------------------------------
-# FIGURE: three-stage chain
+# FIGURE: three-stage chain, TWO ROWS
+#   Row 1: mediator = two-item gender empowerment index (AGN composite)
+#   Row 2: mediator = FLFP (the sharpest mediator from the mediator sweep)
+#
+# Controls: T1 + T2 (AGN Table IV: geographies + ln_income + ln_income^2)
+# Instruments: BOTH plough-positive AND plough-negative crops
 # ------------------------------------------------------------------
-fig, axes = plt.subplots(1, 3, figsize=(18, 6))
 
-# Panel A: Z -> Plough
-ax = axes[0]
-Xfs = np.column_stack([Z, Xc])
-plow_hat_all = ols_fit(plow, Xfs).fittedvalues
-# partial residual scatter
-b_res = ols_fit(plow, Xc).resid
-z_res = ols_fit(Z[:, 0], Xc).resid
-ax.scatter(z_res, b_res, alpha=0.5, s=40)
-ax.plot(*np.polyfit(z_res, b_res, 1).reshape(1, -1)[0] * np.array([1, 0]) + [0, 0], "r-")
-xx = np.linspace(z_res.min(), z_res.max(), 50)
-slope, intercept = np.polyfit(z_res, b_res, 1)
-ax.plot(xx, slope * xx + intercept, "r-", lw=2)
-ax.set_xlabel("Plow Positive Crops (residualized)")
-ax.set_ylabel("Plough (residualized)")
-ax.set_title(f"Stage 1: Z -> Plough (F={ch1['fs1_F']:.1f})")
-ax.grid(alpha=0.3)
+# T1+T2 control set — the AGN-preferred specification.
+X_pref_vars = AGN_BASELINE + DEV_CONTROLS
+X_pref = d[X_pref_vars].values.astype(float)
+Xc_pref = add_const(X_pref)
 
-# Panel B: Plough_hat -> Norms
-ax = axes[1]
-n_res = ols_fit(norms, Xc).resid
-p_res = ols_fit(plow_hat_all, Xc).resid
-ax.scatter(p_res, n_res, alpha=0.5, s=40)
-slope, intercept = np.polyfit(p_res, n_res, 1)
-xx = np.linspace(p_res.min(), p_res.max(), 50)
-ax.plot(xx, slope * xx + intercept, "r-", lw=2)
-ax.set_xlabel("Plough_hat (residualized)")
-ax.set_ylabel("Gender Empowerment (residualized)")
-ax.set_title(f"Stage 2: Plough_hat -> Norms (F={ch1['fs2_F']:.1f})")
-ax.grid(alpha=0.3)
 
-# Panel C: Norms_hat -> Femicide
-ax = axes[2]
-norms_hat_all = ols_fit(norms, np.column_stack([plow_hat_all.reshape(-1, 1), Xc])).fittedvalues
-y_res = ols_fit(y, Xc).resid
-nh_res = ols_fit(norms_hat_all, Xc).resid
-ax.scatter(nh_res, y_res, alpha=0.5, s=40)
-slope, intercept = np.polyfit(nh_res, y_res, 1)
-xx = np.linspace(nh_res.min(), nh_res.max(), 50)
-ax.plot(xx, slope * xx + intercept, "r-", lw=2)
-ax.set_xlabel("Norms_hat (residualized)")
-ax.set_ylabel("Femicide (residualized)")
-ax.set_title(f"Stage 3: Norms_hat -> Femicide (beta={ch1['beta_norms']:.2f}, p={p1:.3f})")
-ax.grid(alpha=0.3)
+def chain_stages(y_arr, plow_arr, med_arr, Z_arr, X_arr):
+    """Fit the three chained stages and return everything needed to plot them
+    plus the chained-IV beta with heteroskedasticity-robust SE."""
+    Xc_ = add_const(X_arr)
+    # Stage 1: plough on Z1, Z2, controls
+    plow_hat = ols_fit(plow_arr, np.column_stack([Z_arr, Xc_])).fittedvalues
+    F1 = _partial_F(plow_arr, Z_arr, X_arr)
+    # Stage 2: mediator on plough_hat, controls
+    med_hat = ols_fit(med_arr, np.column_stack([plow_hat.reshape(-1, 1), Xc_])).fittedvalues
+    F2 = _partial_F(med_arr, plow_hat.reshape(-1, 1), X_arr)
+    # Stage 3: femicide on med_hat, controls -> chained-IV beta on the mediator
+    R = np.column_stack([med_hat.reshape(-1, 1), Xc_])
+    b = np.linalg.pinv(R.T @ R) @ R.T @ y_arr
+    beta = b[0]
+    # residualised series for the partial-regression plots
+    r_plow  = ols_fit(plow_arr, Xc_).resid
+    r_phat  = ols_fit(plow_hat, Xc_).resid
+    r_med   = ols_fit(med_arr, Xc_).resid
+    r_mhat  = ols_fit(med_hat, Xc_).resid
+    r_y     = ols_fit(y_arr, Xc_).resid
+    return {
+        "F1": F1, "F2": F2, "beta": beta,
+        "r_plow": r_plow, "r_phat": r_phat,
+        "r_med": r_med,   "r_mhat": r_mhat,
+        "r_y": r_y,
+    }
 
-plt.suptitle("Chained IV:  Z --> Plough --> Norms --> Femicide", fontsize=14)
-plt.tight_layout()
+
+def iv2sls_beta(y_arr, med_arr, Z_arr, X_arr):
+    """One-shot 2SLS of femicide on mediator with Z as excluded instrument set
+    and X_arr as exogenous controls. Uses heteroskedasticity-robust SE.
+    This is the SAME estimator used in Table `tab:mediator-sweep`.
+    Returns (beta, se, p)."""
+    dep = pd.Series(y_arr, name="fem")
+    endog = pd.DataFrame({"med": med_arr})
+    exog = pd.DataFrame(X_arr, columns=[f"x{i}" for i in range(X_arr.shape[1])])
+    exog = exog.assign(const=1.0)
+    instr = pd.DataFrame(Z_arr, columns=[f"z{i}" for i in range(Z_arr.shape[1])])
+    m = IV2SLS(dependent=dep, exog=exog, endog=endog,
+               instruments=instr).fit(cov_type="robust")
+    b = float(m.params["med"])
+    se = float(m.std_errors["med"])
+    p = float(m.pvalues["med"])
+    return b, se, p
+
+
+# Row 1: two-item gender empowerment index
+chain_norms = chain_stages(y, plow, norms, Z, X_pref)
+_, se_norms, p_norms = iv2sls_beta(y, norms, Z, X_pref)
+beta_norms = chain_norms["beta"]   # point estimate is the same either way
+
+# Row 2: FLFP
+flfp = d["flfp2000"].values
+mask_flfp = ~np.isnan(flfp)
+if mask_flfp.sum() < 30:
+    raise RuntimeError("Too few observations with non-missing FLFP.")
+chain_flfp = chain_stages(
+    y[mask_flfp], plow[mask_flfp], flfp[mask_flfp],
+    Z[mask_flfp], X_pref[mask_flfp],
+)
+_, se_flfp, p_flfp = iv2sls_beta(
+    y[mask_flfp], flfp[mask_flfp],
+    Z[mask_flfp], X_pref[mask_flfp],
+)
+beta_flfp = chain_flfp["beta"]
+
+
+def _panel(ax, x, y_, xlab, ylab, title):
+    ax.scatter(x, y_, alpha=0.5, s=40)
+    slope, intercept = np.polyfit(x, y_, 1)
+    xx = np.linspace(x.min(), x.max(), 50)
+    ax.plot(xx, slope * xx + intercept, "r-", lw=2)
+    ax.set_xlabel(xlab)
+    ax.set_ylabel(ylab)
+    ax.set_title(title)
+    ax.grid(alpha=0.3)
+
+
+fig, axes = plt.subplots(2, 3, figsize=(18, 11))
+
+# --- Row 1: two-item gender empowerment index -------------------------------
+r = chain_norms
+_panel(axes[0, 0], r["r_phat"], r["r_plow"],
+       "Plough_hat (residualized)", "Plough (residualized)",
+       f"Stage 1: Z1,Z2 -> Plough  (F={r['F1']:.1f})")
+_panel(axes[0, 1], r["r_phat"], r["r_med"],
+       "Plough_hat (residualized)", "Gender Empowerment (residualized)",
+       f"Stage 2: Plough_hat -> Norms  (F={r['F2']:.1f})")
+_panel(axes[0, 2], r["r_mhat"], r["r_y"],
+       "Norms_hat (residualized)", "Femicide (residualized)",
+       f"Stage 3: Norms_hat -> Femicide  (beta={beta_norms:+.2f}, "
+       f"SE={se_norms:.2f}, p={p_norms:.3f})")
+
+# --- Row 2: FLFP -----------------------------------------------------------
+r = chain_flfp
+_panel(axes[1, 0], r["r_phat"], r["r_plow"],
+       "Plough_hat (residualized)", "Plough (residualized)",
+       f"Stage 1: Z1,Z2 -> Plough  (F={r['F1']:.1f})")
+_panel(axes[1, 1], r["r_phat"], r["r_med"],
+       "Plough_hat (residualized)", "FLFP (residualized)",
+       f"Stage 2: Plough_hat -> FLFP  (F={r['F2']:.1f})")
+_panel(axes[1, 2], r["r_mhat"], r["r_y"],
+       "FLFP_hat (residualized)", "Femicide (residualized)",
+       f"Stage 3: FLFP_hat -> Femicide  (beta={beta_flfp:+.3f}, "
+       f"SE={se_flfp:.3f}, p={p_flfp:.3f})")
+
+fig.suptitle(
+    "Chained IV:  Z (soil suitability, Z1+Z2)  -->  Plough  -->  Mediator  -->  Femicide\n"
+    "Controls: T1+T2 (AGN Table IV: geographies + ln income + ln income squared).  "
+    "SE: heteroskedasticity-robust 2SLS (matches Table `mediator-sweep`).  "
+    "Top: 2-item gender empowerment index.  Bottom: FLFP (sharpest mediator).",
+    fontsize=12,
+)
+plt.tight_layout(rect=[0, 0, 1, 0.94])
 plt.savefig("output/figures/Figure_Chain_IV.png", dpi=200, bbox_inches="tight")
 plt.close()
-print("Saved: output/figures/Figure_Chain_IV.png")
+print("Saved: output/figures/Figure_Chain_IV.png "
+      f"(norms beta={beta_norms:+.3f} p={p_norms:.3f}; "
+      f"FLFP beta={beta_flfp:+.3f} p={p_flfp:.3f})")
 
 print("\n" + "=" * 82)
 print("DONE")

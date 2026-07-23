@@ -82,14 +82,9 @@ def plot_pooled(x, y, out_paths, ylabel, title, color="crimson"):
     ax.errorbar(centers, means, yerr=1.96 * sems, fmt="o", markersize=8,
                 capsize=4, color="black", lw=1.5,
                 label="Binned mean ± 1.96 SE", zorder=3)
-    xx = np.linspace(x.min(), x.max(), 300)
-    yy = r["b1"] * xx + r["b2"] * xx ** 2 + r["b0"]
-    ax.plot(xx, yy, color=color, lw=2.5, label="OLS quadratic", zorder=2)
     ax.set_xlabel("FLFP (%)", fontsize=12)
     ax.set_ylabel(ylabel, fontsize=12)
-    peak_txt = (f"peak = {r['peak']:.1f}  95% CI [{r['peak_lo']:.1f}, {r['peak_hi']:.1f}]"
-                if not np.isnan(r["peak"]) else "no interior peak")
-    ax.set_title(f"{title}\n{peak_txt}", fontsize=12)
+    ax.set_title(title, fontsize=12)
     ax.legend(loc="upper right", fontsize=11)
     ax.grid(alpha=0.3)
     plt.tight_layout()

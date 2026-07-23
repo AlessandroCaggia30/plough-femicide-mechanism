@@ -1,8 +1,7 @@
 """
 FLFP by plough class on the extended panel:
-  Left panel : mean FLFP by year, plough-positive vs plough-negative
-               (± 1.96 SE band)
-  Right panel: kernel density of FLFP pooled 1990-2024
+  Mean FLFP by year, plough-positive vs plough-negative
+  (± 1.96 SE band).
 
 Output: output/figures/Figure_FLFP_By_Plough.png
 """
@@ -11,7 +10,6 @@ import os
 import warnings
 import numpy as np
 import pandas as pd
-from scipy.stats import gaussian_kde
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -43,10 +41,8 @@ y_neg = yearly(d[d["plough_class"] == "Plough-negative"])
 y_pos = yearly(d[d["plough_class"] == "Plough-positive"])
 
 # --- FIGURE --- #
-fig, axes = plt.subplots(1, 2, figsize=(14, 5.5))
+fig, ax = plt.subplots(figsize=(9, 6))
 
-# (A) Time series
-ax = axes[0]
 ax.plot(y_neg["year"], y_neg["mean"], color="crimson", lw=2.2, marker="o",
         markersize=5, label=f"Plough-negative ({n_neg_cty} countries)")
 ax.fill_between(y_neg["year"], y_neg["mean"] - 1.96 * y_neg["se"],
@@ -59,25 +55,6 @@ ax.set_xlabel("Year", fontsize=12)
 ax.set_ylabel("Mean FLFP (%)", fontsize=12)
 ax.set_title("Mean FLFP over time, by plough class", fontsize=12)
 ax.legend(loc="best", fontsize=10)
-ax.grid(alpha=0.3)
-
-# (B) Kernel density (pooled 1990-2024)
-ax = axes[1]
-x_grid = np.linspace(0, 100, 400)
-for cls, color, label in [
-    ("Plough-negative", "crimson", f"Plough-negative (N={(d['plough_class']=='Plough-negative').sum():,})"),
-    ("Plough-positive", "green",   f"Plough-positive (N={(d['plough_class']=='Plough-positive').sum():,})"),
-]:
-    v = d.loc[d["plough_class"] == cls, "flfp_wb"].values
-    kde = gaussian_kde(v)
-    ax.fill_between(x_grid, kde(x_grid), color=color, alpha=0.25)
-    ax.plot(x_grid, kde(x_grid), color=color, lw=2.2, label=label)
-    ax.axvline(v.mean(), color=color, lw=1.2, linestyle="--", alpha=0.85)
-
-ax.set_xlabel("FLFP (%)", fontsize=12)
-ax.set_ylabel("Density", fontsize=12)
-ax.set_title("Distribution of FLFP (pooled 1990-2024)", fontsize=12)
-ax.legend(loc="upper left", fontsize=10)
 ax.grid(alpha=0.3)
 
 plt.tight_layout()

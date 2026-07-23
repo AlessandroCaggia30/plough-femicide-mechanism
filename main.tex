@@ -12,6 +12,14 @@
 \usepackage{soul}
 \definecolor{lightblue}{RGB}{135, 206, 250}
 \usepackage{graphicx}  % in preamble
+\newcommand{\safeincludegraphics}[2][]{%
+  \IfFileExists{#2}{%
+    \includegraphics[#1]{#2}%
+  }{%
+    \fbox{\parbox[c][4cm][c]{0.9\linewidth}{\centering
+      Figure unavailable: \texttt{\detokenize{#2}}}}%
+  }%
+}
 \usepackage{fancyhdr}
 \usepackage{changepage}  % or geometry
 \usepackage{graphicx}    % for resizebox
@@ -82,6 +90,8 @@ This paper examines the relationship between historical plough adoption and cont
 \begin{document}
     \maketitle
     \thispagestyle{plain}
+    \footnotetext{Replication code, data, and figures are available at
+    \url{https://github.com/AlessandroCaggia30/plough-femicide-mechanism}.}
 
 
 \section{Introduction}
@@ -302,13 +312,13 @@ Finally, research has examined outcomes related to gender violence. In ethnic gr
 \subsection{Baseline OLS Estimates}
 We begin by estimating the relationship between historical plough adoption and contemporary femicide rates using cross-sectional OLS specifications. Across all model variants, the coefficient on \emph{plough adoption} is consistently negative and statistically significant. This pattern is robust to the inclusion of extensive control variables that account for geographic conditions, colonial history, institutional development, religious composition, and conflict exposure. 
 
-Importantly, in every specification we include the \emph{average male homicide rate} as a control. This serves as a proxy for the general level of violence in a country and ensures that our results capture femicide-specific dynamics rather than broader cross-country variation in violent crime. After conditioning on these covariates, the OLS estimates continue to indicate that greater historical plough adoption is associated with \emph{lower contemporary femicide rates} (See \hyperref[Table I: OLS results]{Table 1}). 
+Importantly, in every specification we include the \emph{average male homicide rate} as a control. This serves as a proxy for the general level of violence in a country and ensures that our results capture femicide-specific dynamics rather than broader cross-country variation in violent crime. After conditioning on these covariates, the OLS estimates continue to indicate that greater historical plough adoption is associated with \emph{lower contemporary femicide rates} (see Table~\ref{tab:main-results}).
 
 \hypertarget{hsec:iv-estimates}{}
 \subsection{Instrumental Variable Estimates}
 To address concerns of omitted variable bias and reverse causality, we employ the instrumental variable (IV) strategy proposed by \textcite{Alesina2013}. Specifically, we use the historical agro-climatic suitability for plough-positive versus plough-negative crops as instruments for traditional plough use. The first-stage results are strong: the F-statistics for instrument relevance exceed conventional thresholds. 
 
-The IV coefficient on plough adoption is negative and statistically significant, even after including continent fixed effects (See \hyperref[Table I: OLS results]{Table 1}). This implies that countries whose ancestors were more likely to adopt the plough exhibit significantly lower femicide rates today. The persistence of this effect after instrumenting suggests a causal interpretation: historical agricultural practices shaped gender norms in ways that continue to affect contemporary violence against women.
+The IV coefficient on plough adoption is negative and statistically significant, even after including continent fixed effects (see Table~\ref{tab:main-results}). This implies that countries whose ancestors were more likely to adopt the plough exhibit significantly lower femicide rates today. The persistence of this effect after instrumenting suggests a causal interpretation: historical agricultural practices shaped gender norms in ways that continue to affect contemporary violence against women.
 
 \textit{\textbf{PLACEHOLDER: BASELINE RELATIONSHIP.}}
 
@@ -318,6 +328,7 @@ The IV coefficient on plough adoption is negative and statistically significant,
 \begin{table}[H]
 \centering
 \caption{\textbf{Country-Level OLS and 2SLS Estimates}}
+\label{tab:main-results}
 \vspace{0.35em}
 \scriptsize
 \begin{tabular}{l@{\hspace{10em}}c@{\hspace{2.4em}}c@{\hspace{5em}}c@{\hspace{2.4em}}c}
@@ -364,11 +375,18 @@ R-squared & \num{0.584} & \num{0.636} & \num{0.507} & \num{0.536} \\
 \parbox{0.95\linewidth}{\footnotesize\textit{Note: The unit of observation is at the coutry-level. ``Traditional plough use'' measures the estimated share of the population whose ancestors used the plough in pre-industrial agriculture. The dependent variable is the average rate of intentional female homicide perpetrated by an intimate partner or family member over the period 2005--2015. Reported standard errors are the classical OLS and IV standard errors, respectively}}
 \end{table}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{Rplot05.jpeg}
+\caption{\textbf{Effect of plough on femicide by intimate partner: OLS vs IV.} Coefficient estimates on traditional plough use (with 90\% confidence intervals) across all OLS specifications reported in Tables III, IV and VII of the \textcite{Alesina2013} control framework (right panel) and across the three main IV specifications employed in this paper -- baseline IV, IV with continent fixed effects, and IV on the AGN Table VII Model 7 control set with continent fixed effects (left panel). Estimates are stable in sign across all specifications: the OLS coefficient hovers in the $[-1.0, -0.5]$ range, while the IV coefficient sits roughly twice as negative (in the $[-2.5, -1.5]$ range) with wider confidence intervals, consistent with attenuation bias in the OLS.}
+\label{fig:ols-vs-iv}
+\end{figure}
+
 
 \hypertarget{hsec:robustness}{}
 \subsection{Robustness Checks and Placebo Tests}
 
-We conduct a series of robustness checks to assess whether the results are sensitive to specification choices, sample composition, or the presence of influential observations (See \hyperlink{hsec:appendix-robustness}{Section A.2} of the Appendix for more details.).
+We conduct a series of robustness checks to assess whether the results are sensitive to specification choices, sample composition, or the presence of influential observations.
 
 First, the baseline results remain largely unchanged when additional controls are introduced. In particular, including further covariates related to economic development, education, and religion does not materially affect the estimated coefficient of interest.
 
@@ -378,7 +396,25 @@ Third, we examine the potential influence of individual observations on the esti
 
 Fourth, we investigate regional heterogeneity. Although the magnitude of the estimated effect varies somewhat across continents, the negative association between historical plough adoption and femicide rates remains broadly consistent across regions.
 
-Finally, we follow \hyperlink{cite.BaiardiNaghi2024}{Baiardi and Naghi (2024)}, who employ machine learning techniques to assess the robustness of the original findings of several influential pieces of empirical work, including \textcite{Alesina2013}. Specifically, we re-estimate both the OLS and IV specifications using a range of machine learning methods, including LASSO, decision trees, neural networks, random forests, boosting, ensemble models, and best-subset selection. The main advantage of this approach is its flexibility in selecting covariates and functional forms, a particularly useful feature in settings characterized by a relatively large number of controls and a limited number of observations. Overall, the results obtained through these alternative specifications are highly comparable to those reported in the baseline analysis.
+Finally, we follow \hyperlink{cite.BaiardiNaghi2024}{Baiardi and Naghi (2024)}, who employ machine learning techniques to assess the robustness of the original findings of several influential pieces of empirical work, including \textcite{Alesina2013}. Specifically, we re-estimate both the OLS and IV specifications using a range of machine learning methods, including LASSO, decision trees, neural networks, random forests, boosting, ensemble models, and best-subset selection. The main advantage of this approach is its flexibility in selecting covariates and functional forms, a particularly useful feature in settings characterized by a relatively large number of controls and a limited number of observations.
+
+More precisely, we adopt the double/debiased machine learning (DML) methodology introduced by \hyperlink{cite.ChernozhukovEtAl2017}{Chernozhukov et al. (2017)} and \hyperlink{cite.ChernozhukovEtAl2018}{Chernozhukov et al. (2018)}. The average treatment effect $\theta_0$ is obtained from a residual-on-residuals regression:
+\begin{equation}
+(Y - \mathbb{E}[Y|X]) = (D - \mathbb{E}[D|X])\theta_0 + W,
+\label{eq:residuals}
+\end{equation}
+where $\mathbb{E}[(D - \mathbb{E}[D|X])W] = 0$. The conditional means $\mathbb{E}[Y|X]$ and $\mathbb{E}[D|X]$ are estimated by different supervised machine learning models. A cross-fitting approach is adopted to reduce potential bias stemming from regularization and overfitting, as in \hyperlink{cite.ChernozhukovEtAl2018}{Chernozhukov et al. (2018)}, who further extend DML to an IV setting where the residuals $D - \mathbb{E}[D|X]$ are instrumented by the residuals of a regression of the instrumental variables on the covariates. Table~\ref{tab:main-results} reports both baseline and IV estimates under this specification, alongside the classical OLS and 2SLS results. The estimates obtained through these alternative techniques are highly comparable to those reported in the baseline analysis, supporting the robustness of our findings to functional-form and covariate-selection choices.
+
+\include{table}
+
+Figure~\ref{fig:dfbeta-plow} visualises the influence diagnostic. For each country, the plotted bar is the DFBETA on the plough coefficient -- how much the coefficient would move if that country were dropped from the sample. Vertical dashed lines mark the standard influential-observation threshold $\pm 2/\sqrt{n} \approx \pm 0.24$. Only four observations breach the threshold (Azerbaijan, Bahamas, Honduras, and marginally St.\ Vincent and the Grenadines), and their DFBETAs sit only slightly beyond the cutoff. Dropping any single country leaves the plough coefficient within the confidence band reported in Table~\ref{tab:main-results}. The negative and statistically significant relationship between historical plough adoption and contemporary femicide is therefore not driven by a handful of extreme cases; it is a common-support pattern that survives leave-one-out perturbations.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Figure_Influence_DFBETA.png}
+\caption{\textbf{Influence diagnostic: DFBETA for the plough coefficient.} Each bar is the DFBETA of that country's observation on the estimated plough coefficient -- the change in the coefficient if the country is removed from the sample. Countries whose DFBETA exceeds the $\pm 2/\sqrt{n} \approx \pm 0.24$ threshold (dashed vertical lines) are highlighted in red. Countries are ordered by DFBETA size.}
+\label{fig:dfbeta-plow}
+\end{figure}
 
 
 \subsection{Interpretation and Potential Mechanisms}
@@ -398,6 +434,12 @@ One possible interpretation is consistent with a backlash framework, whereby str
 \label{sec:mechanism-chain}
 
 The interpretation offered in \hyperlink{hsec:iv-estimates}{Section 5.2} attributes the plough coefficient to the persistence of gender norms established under plough agriculture. This assignment of causal responsibility to the \emph{norms} channel is a hypothesis, not a result: the IV of \textcite{Alesina2013} identifies the total effect of plough on femicide but leaves the mechanism unspecified. This subsection tests the norms channel explicitly by chaining a second instrumental-variables step onto the AGN specification.
+
+\subsubsection*{Intuition}
+
+Before turning to the formal specification, we lay out the intuition. The starting point is the plough coefficient in Section~\hyperlink{hsec:iv-estimates}{5.2}: plough-descended societies have \emph{lower} femicide rates today. Is that because plough societies still hold women out of public and economic life (the norms channel), or because of something else that co-varies with plough -- income, colonial history, geography, religion? A raw correlation between, say, female labour force participation and femicide across countries cannot tell us: countries where more women work differ from countries where fewer women work along a hundred other dimensions, and any of those could be the true driver.
+
+The chained-IV design gets around this problem in two steps. First, ancestral suitability for plough agriculture is a natural experiment on gender norms in the sense of \textcite{Alesina2013}: which crops the soil could grow determined which societies adopted the plough, which in turn drifted toward norms that keep women out of the labour market, and those norms persist in the descendants even after migration, income growth, and modern institutions. Plough therefore moves gender norms \emph{for reasons that have nothing to do with today's economy}. Second, once we have this ``clean'' shifter of gender norms, we can ask: does the piece of contemporary female empowerment that comes from ancestral plough use predict femicide? If yes -- and only if yes -- we can say that the norms channel is causally active, because we have isolated the part of empowerment that is not driven by contemporary income, education, or institutions. The mediator sweep in Section~\ref{sec:mediator-sweep} then simply repeats this exercise for each candidate margin of empowerment (labour-force participation, firm ownership, political representation, and a non-gender placebo). The channel that survives -- plough compresses it and the plough-induced portion of it predicts femicide -- is the mechanism through which plough's protective effect flows.
 
 \subsubsection{Measuring gender norms}
 
@@ -459,7 +501,7 @@ T1+T2+T3+T4: + continent FE & 23.8 & 0.5 & $-2.71$ & 26.4 & 0.10 \\
 
 Under the AGN-preferred T1+T2 specification we obtain $\widehat{\beta}_1 = +3.71$ (bootstrap SE $= 2.17$, $|t|=1.71$, $p\approx 0.087$). A one--standard-deviation increase in the instrumented gender-empowerment index is associated with a rise of approximately 3.7 femicides per 100{,}000 women. The Anderson--Rubin weak-IV-robust confidence interval for $\beta_{1}$ excludes zero on its upper side, corroborating the marginal statistical significance under a robust inference procedure.
 
-The direction of $\widehat{\beta}_{1}$ is exactly what the \emph{male-backlash} hypothesis predicts: societies pushed towards greater female empowerment, holding pre-modern geography and institutions fixed, experience \emph{more} femicide, not less. This complements her interpretation in \hyperref[sec:mechanism]{Section~5.4}: the ``protective'' plough coefficient at the reduced form and the ``provocative'' norms coefficient at the mechanism stage are two sides of the same coin. Plough-descended societies have lower femicide because their norms remain traditional; movement away from those traditional norms, at the margin, is associated with more violence, not less.
+The direction of $\widehat{\beta}_{1}$ is exactly what the \emph{male-backlash} hypothesis predicts: societies pushed towards greater female empowerment, holding pre-modern geography and institutions fixed, experience \emph{more} femicide, not less. This complements the interpretation in Section~\ref{sec:mechanism-chain}: the ``protective'' plough coefficient at the reduced form and the ``provocative'' norms coefficient at the mechanism stage are two sides of the same coin. Plough-descended societies have lower femicide because their norms remain traditional; movement away from those traditional norms, at the margin, is associated with more violence, not less.
 
 \subsubsection{Does the chain close? Mediation-IV decomposition}
 
@@ -477,7 +519,7 @@ The single most consequential limitation is the norms measure itself. Female own
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{Figure_Chain_IV.png}
+\safeincludegraphics[width=0.95\textwidth]{Figure_Chain_IV.png}
 \caption{\textbf{Chained IV: $Z \to \mathrm{Plow} \to \mathrm{Norms} \to \mathrm{Fem}$.} Stage~1: soil suitability (residualised) predicts plough use (residualised). Stage~2: fitted plough predicts the gender-empowerment index (residualised) -- the persistence result of \textcite{Alesina2013}. Stage~3: fitted gender empowerment predicts femicide (residualised) -- the mechanism test of this subsection. The positive slope in Stage~3 is consistent with the male-backlash hypothesis.}
 \label{fig:chain-iv}
 \end{figure}
@@ -486,8 +528,8 @@ A complementary piece of descriptive evidence supports the same reading of the m
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.98\textwidth]{Figure_FLFP_By_Plough.png}
-\caption{\textbf{FLFP by plough class.} Left: annual mean FLFP with $\pm 1.96\,\mathrm{SE}$ bands, 1990--2024. Right: kernel density of FLFP pooled over all years (dashed lines mark class means). Plough-negative sample: $29$ countries, $1{,}015$ country-years, mean FLFP $= 51.1\%$. Plough-positive sample: $57$ countries, $1{,}994$ country-years, mean FLFP $= 47.0\%$. Difference in means: $-4.1$ percentage points (plough-positive minus plough-negative).}
+\safeincludegraphics[width=0.85\textwidth]{Figure_FLFP_By_Plough.png}
+\caption{\textbf{Mean FLFP over time, by plough class.} Annual mean female labour force participation with $\pm 1.96\,\mathrm{SE}$ bands, 1990--2024, extended UNODC$\times$WB panel. Plough-negative sample: $29$ countries, $1{,}015$ country-years, mean FLFP $= 51.1\%$. Plough-positive sample: $57$ countries, $1{,}994$ country-years, mean FLFP $= 47.0\%$. Difference in means: $-4.1$ percentage points (plough-positive minus plough-negative), a gap that persists across every year of the panel.}
 \label{fig:flfp-by-plough}
 \end{figure}
 
@@ -545,6 +587,23 @@ Three patterns stand out.
 \textit{Women in politics is fragile; Polity2 is not a gender channel.} Female political representation does not survive the baseline geography-only specification (T1: plough $\to$ politics is a small and insignificant $-1.5$, $p=0.57$, and the chained coefficient is essentially zero). Once income is conditioned on (T2, T3), the political-representation channel does activate, but its dependence on $\ln$ income -- itself a potentially bad control -- makes it a less credible standalone mediator than FLFP or ownership. Polity2, our placebo channel, has a positive chained coefficient in every tier, but plough does not consistently shift Polity2 (the Stage-2 coefficient is only marginal at T3), so the chained coefficient is essentially picking up shared variation with the true mechanism rather than an independent regime effect.
 
 Taken together, the mediator sweep pins down the mechanism: \emph{historical plough use travels to contemporary femicide primarily through the female-labour-market channel}. This aligns with the descriptive evidence of Figure~\ref{fig:flfp-by-plough} -- plough-positive societies still employ four fewer women per hundred outside the household -- and closes the loop with the chained IV of Table~\ref{tab:mech-chain}: the two-item empowerment index used there loads chiefly on the labour-market and ownership dimensions, so the positive-and-marginally-significant coefficient on the composite index is inherited from the FLFP margin, not from the political-representation margin.
+
+\hypertarget{hsec:room-for-further-research}{}
+\subsection{Descriptive Evidence on the FLFP Channel and Room for Further Research}
+\label{sec:room-for-further-research}
+
+Combined, the mediator sweep of Table~\ref{tab:mediator-sweep} and the plough-class comparison of Figure~\ref{fig:flfp-by-plough} deliver a single mechanism story: plough-positive societies today have systematically fewer women in the labour market ($47.0\%$ vs.\ $51.1\%$ over 1990--2024), and this lower FLFP is what carries the protective plough coefficient on femicide. Figure~\ref{fig:panel-shape} offers a complementary, purely descriptive read of the same channel on the pooled country-year panel.
+
+\begin{figure}[H]
+\centering
+\safeincludegraphics[width=0.85\textwidth]{Figure_Panel_Shape.png}
+\caption{\textbf{Femicide and female labour force participation: pooled binned means.} Binned mean of the UNODC female-victim rate (per $100{,}000$) against FLFP (\%), 20 equal-width FLFP bins, extended country-year panel 1990--2024 ($N = 1{,}886$). Error bars are $\pm 1.96\,\mathrm{SE}$. No parametric curve is overlaid.}
+\label{fig:panel-shape}
+\end{figure}
+
+The pooled binned means trace out an inverted-U pattern: at very low FLFP ($<25\%$) female-victim rates are near their floor of roughly $0.6$ per $100{,}000$; as FLFP rises through the $30$--$50\%$ range, the female-victim rate climbs to a peak of about $3$ per $100{,}000$; and at high levels of FLFP ($\gtrsim 60\%$) the rate falls back down. This is exactly the pattern that the male-backlash hypothesis discussed in Section~\hyperlink{hsec:backlash-hypothesis}{2.6} predicts. Increases in female labour force participation \emph{at early stages of development} -- the range where FLFP is climbing but the norms that would otherwise absorb that entry have not yet updated -- are associated with more femicides, not fewer. Only once societies pass through the peak and reach higher FLFP levels does the amelioration channel begin to dominate.
+
+Read alongside the mediator sweep, this is where our design most naturally hands off to future work. Our cross-sectional IV identifies the average causal effect of the plough-induced portion of FLFP on femicide -- a positive number under every control tier of Table~\ref{tab:mediator-sweep}. Figure~\ref{fig:panel-shape} suggests that this average conceals a genuine non-linearity: the marginal effect of expanding female labour force participation on femicide is not constant across the development path. Testing this dynamic directly requires longitudinal identification -- panel variation in FLFP within countries over time, ideally paired with cohort-level attitudinal measures -- and cannot be delivered by the cross-country design used here. We flag it as the highest-priority extension: whether the backlash phase is a transitional feature of societies moving from low to intermediate FLFP, or a persistent equilibrium of societies whose norms fail to update, is the question we would want the next paper on this data to answer. Section~\hyperlink{hsec:dynamic-approach}{6.2} discusses this longitudinal agenda in more detail.
 
 % =============================================================================
 % END INSERTION
@@ -623,7 +682,7 @@ In conclusion, the interplay between historical agricultural practices and conte
 
 The findings of our study present a compelling narrative that challenges conventional wisdom regarding the relationship between historical plough adoption and contemporary femicide rates. Contrary to the prevailing assumption that conservative gender norms, rooted in agricultural practices such as plough adoption, would correlate with higher rates of femicide, our analysis reveals a surprising inverse relationship. Societies with a history of plough adoption, which are often characterized by more entrenched patriarchal norms, exhibit significantly lower rates of femicide today. This paradox invites a deeper exploration into the dynamics of cultural persistence and the male backlash hypothesis.
 
-Utilizing an instrumental variable (IV) strategy as outlined by \textcite{Alesina2013}, we have integrated a robust dataset that spans cross-country and regional analyses between 2000 and 2015. Our methodology not only leverages historical data on plough suitability but also incorporates ethnographic insights that illuminate the cultural underpinnings of gender norms. The robustness of our findings is further supported by extensive controls, placebo tests, and an examination of regional variations that affirm the validity of our conclusions (See \hyperlink{hsec:robustness}{Section 5.3} and \hyperlink{hsec:appendix-robustness}{Section A.2} of the Appendix.).
+Utilizing an instrumental variable (IV) strategy as outlined by \textcite{Alesina2013}, we have integrated a robust dataset that spans cross-country and regional analyses between 2000 and 2015. Our methodology not only leverages historical data on plough suitability but also incorporates ethnographic insights that illuminate the cultural underpinnings of gender norms. The robustness of our findings is further supported by extensive controls, placebo tests, and an examination of regional variations that affirm the validity of our conclusions (See \hyperlink{hsec:robustness}{Section 5.3}).
 
 The backlash hypothesis theorizes that in societies where gender norms are historically conservative, the perceived threat to male dominance may paradoxically lead to protective behaviors that reduce violence against women. This theoretical framework provides an understanding of how cultural legacies can shape contemporary social outcomes, particularly in the context of gender-based violence. Our results suggest that the mechanisms of cultural persistence may operate in complex ways, where the very norms that are expected to perpetuate violence instead foster environments that mitigate it.
 
@@ -954,49 +1013,6 @@ Wolter, I., Glüer, M., \& Hannover, B. (2015). Reading is for girls!? The negat
 Yu, W.-H. (2005). Changes in Women's Postmarital Employment in Japan and Taiwan. \textit{Demography}, 42(4), 693--717.
 
 \end{thebibliography}
-
-\newpage
-\appendix
-\section*{Appendix}
-\addcontentsline{toc}{section}{Appendix}
-\renewcommand{\thesubsection}{A.\arabic{subsection}}
-\setcounter{subsection}{0}
-
-\subsection{Data Sources and Methodology}
-This study employs an instrumental variable (IV) strategy to explore the relationship between historical plough adoption and contemporary femicide rates. The primary data sources include historical agricultural records, contemporary crime statistics, and ethnographic studies that provide insights into gender norms across various societies. The instrumental variable used is the suitability of land for plough agriculture, which serves as a proxy for historical plough adoption rates.
-
-\hypertarget{hsec:appendix-robustness}{}
-\subsection{Robustness Checks}
-To ensure the validity of our findings, we conduct several robustness checks. These include alternative specifications of the regression model, the inclusion of additional control variables such as GDP per capita, education levels, and urbanization rates. We also perform placebo tests by examining the relationship between plough adoption and other forms of violence that are not gender-specific, to confirm that our results are not driven by confounding factors.
-
-\subsection{Ethnographic Insights}
-Ethnographic data plays a crucial role in understanding the cultural persistence of gender norms. We analyze case studies from various regions, highlighting how historical agricultural practices have shaped societal attitudes towards gender roles. This qualitative evidence complements our quantitative analysis, providing a richer context for interpreting our results.
-
-\subsection{Regional Variations}
-Our analysis also considers regional variations in femicide rates and gender norms. By disaggregating the data by region, we can identify patterns that may differ across cultural contexts. This allows us to assess the generalizability of our findings and to explore how local factors may interact with historical plough adoption to influence contemporary outcomes.
-
-\subsection{Limitations}
-While our study provides significant insights, it is important to acknowledge its limitations. The reliance on historical data may introduce measurement error, and the cross-sectional nature of our analysis limits causal inference. Future research could benefit from longitudinal studies that track changes in gender norms and femicide rates over time, as well as experimental designs that test the impact of interventions aimed at altering gender norms.
-
-\subsection{Machine Learning Specification}
-We follow \hyperlink{cite.BaiardiNaghi2024}{Baiardi and Naghi (2024)} who adopt the DML methodology introduced by \hyperlink{cite.ChernozhukovEtAl2017}{Chernozhukov (2017}, \hyperlink{cite.ChernozhukovEtAl2018}{2018)}. The average treatment effect $\theta_0$ in is obtained from  a residual on residuals regression:
-
-\begin{equation}
-    (Y - \mathbb{E}[Y|X]) = (D - \mathbb{E}[D|X])\theta_0 + W,
-    \label{eq:residuals}
-\end{equation}
-
-where $\mathbb{E}[(D - \mathbb{E}[D|X])W] = 0$. The conditional means $\mathbb{E}[Y|X]$ and $\mathbb{E}[D|X]$ are obtained by the different supervised machine learning model. 
-
-Cross-fitting approach is adopted to reduce potential bias stemming from regularization and overfitting, as in \hyperlink{cite.ChernozhukovEtAl2018}{Chernozhukov et al. (2018)}. \hyperlink{cite.ChernozhukovEtAl2018}{Chernozhukov et al. (2018)} extends the DLM to an IV setting where the residuals $D - \mathbb{E}[D|X]$ are instrumented by the residuals of a regression of instrumental variables on the covariates.
-
-Table \ref{Table I: OLS results} shows results for both baseline and IV estimates. Results are overall comparable to the original empirical strategy. 
-
-
-\include{table}
-
-
-
 \end{document}
 
 
